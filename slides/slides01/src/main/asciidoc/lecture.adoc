@@ -22,61 +22,653 @@ include::_doc_general_attributes.adoc[]
 :revealjs_width: 1600
 :revealjs_height: 900
 :zsp: &#8203;
+:stem: latexmath
+:docinfo: shared
 
 :!figure-caption:
 
+// Отключаем нумерацию секций/оглавление из общих атрибутов для Reveal.js.
+:!sectnums:
+:!toc:
+
+== Эпиграф
+
+:x-post-url: https://x.com/brenankeller/status/1068615953989087232
+include::x-post.adoc[]
+
 == История термина «баг»
 
-// TODO
-
-== Последствия программных дефектов: Therac-25
-
-// TODO
-
-== Демо: разбор ошибки Therac-25
-
-// TODO
+// Source: https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg
+// Original: https://upload.wikimedia.org/wikipedia/commons/e/e7/First_Computer_Bug%2C_1947.jpg
+// Attribution: Naval Surface Warfare Center, Dahlgren, VA / U.S. Naval Historical Center, NH 96566-KN.
+// License: public domain (US government work), per Commons. Downloaded unchanged.
+// Facts: https://americanhistory.si.edu/collections/object/nmah_334663
+[cols="48a,52a",frame=none,grid=none]
+|===
+|image::first-bug.jpg[Журнал Harvard Mark II с мотыльком,width=650]
+|
+* *1870-е:* инженеры уже называют технические дефекты bugs; термин встречается у Эдисона.
+* *1947:* команда Harvard Mark II вклеивает найденного в реле мотылька в журнал.
+* «First actual case of bug being found» — шутка на основе уже существовавшего термина. Грейс Хоппер помогла популяризировать историю.
+|===
 
 == System Under Test (SUT): границы проверяемой системы
 
 // TODO
+// Source: https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_2.jpg
+// Original: https://upload.wikimedia.org/wikipedia/commons/1/19/Mars_Climate_Orbiter_2.jpg
+// Attribution: NASA/JPL/Corby Waste. License: public domain (NASA), per Commons. Unchanged.
+// Facts: https://science.nasa.gov/mission/mars-climate-orbiter/
+// Units: https://discovery.larc.nasa.gov/discovery/PDF_FILES/mars_climate_orbiter_phaseII.pdf
+[cols="45a,55a",frame=none,grid=none]
+|===
+|image::mars-orbiter.jpg[Mars Climate Orbiter — изображение художника,width=610]
+|
+* Аппарат потерян 23 сентября 1999 года при прибытии к Марсу.
+* Наземная программа передавала импульс в *lbf·s*, навигационная программа ожидала *N·s*.
+* Числа выглядели корректно. Физический смысл различался примерно в *4,45 раза*.
+* Ошибка на границе компонентов изменила расчёт траектории.
+|===
+
+== Цена ошибки: больше стоимости аппарата
+
+// Budget source: NASA Mars Surveyor '98 launch press kit, Quick Facts:
+// https://mars.nasa.gov/internal_resources/818/
+// $235.9M = development + operations for BOTH orbiter and lander, excludes launch and Deep Space 2.
+// Не приписывать общий бюджет двух аппаратов одному Mars Climate Orbiter.
+* NASA указывало *$235,9 млн* на разработку и эксплуатацию *двух аппаратов* программы: orbiter и lander, без запусков и Deep Space 2.
+* Потеря аппарата означает потерю запланированных наблюдений и многолетней работы команды.
+* Научную возможность нельзя восстановить нажатием «повторить».
+
+[.fragment]
+Вопрос: что означает «стоимость бага», если эксперимент может оказаться единственным таким проектом в карьере исследователя?
+
+// Последняя фраза — вопрос аудитории, а не документированная биография конкретного участника миссии.
+
+== Therac-25
+
+// Source: https://commons.wikimedia.org/wiki/File:Therac_25.png
+// Original: https://upload.wikimedia.org/wikipedia/commons/5/5c/Therac_25.png
+// Attribution: unknown author; Commons lists source as "Newspaper".
+// License: Commons marks PD-USGov/public domain; original authorship is not documented there.
+// Downloaded unchanged. Retain this provenance caveat when reusing the photograph.
+// Facts: Nancy Leveson, Clark Turner, An Investigation of the Therac-25 Accidents, IEEE Computer (1993).
+// https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html
+[cols="35a,65a",frame=none,grid=none]
+|===
+|image::therac25.png[Therac-25,width=370]
+|
+* Медицинский ускоритель для лучевой терапии.
+* В 1985–1987 годах — шесть известных аварий с тяжёлым переоблучением, смертями и серьёзными травмами.
+* Управляющее ПО написано на *ассемблере PDP-11*.
+* Рассмотрим *один* механизм аварии: пропуск проверки оборудования после переполнения переменной.
+|===
+
+== Демо: разбор ошибки Therac-25
+
+// Источник механизма и исправления: Leveson & Turner, раздел Yakima software problem.
+// https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html
+// Это учебный псевдокод. Class3 — общая однобайтовая переменная, не установленный факт о регистре CPU.
+[source,text]
+----
+Задача подготовки, при каждом проходе:
+    Class3 = (Class3 + 1) mod 256
+
+Задача контроля оборудования:
+    if Class3 != 0:
+        проверить положение коллиматора
+        при несоответствии установить признак неисправности
+
+Задача подготовки:
+    если признаков неисправности нет:
+        перейти к следующей фазе
+----
+
+* По смыслу `Class3` разрешает выполнение проверки.
+* `254 → 255 → 0`: повторная «установка флага» неожиданно выключает проверку.
+
+== Одного переполнения недостаточно
+
+* Процедура подготовки выполняется многократно.
+* При `Class3 == 0` проверка положения оборудования пропускается.
+* Действие оператора совпадает с этим состоянием; неисправность не регистрируется.
+* Система может продолжить работу в опасной конфигурации.
+
+[.fragment]
+*Раз в 256 инкрементов возникает ноль. Это не означает аварию при каждом 256-м сеансе.*
+
+== Какое свойство должно выполняться?
+
+[source,text]
+----
+Установить флаг:
+    Class3 = 1       // повторная установка сохраняет ненулевое значение
+----
+
+* Локальное свойство: повторная установка флага оставляет его установленным.
+* Системное свойство: излучение не разрешается при небезопасной конфигурации.
+* Исправление одной операции ещё не является обоснованием безопасности всей системы.
+
+// В расследовании описано исправление: фиксированное ненулевое значение вместо инкремента.
+// Свойства на этом слайде — учебное обобщение, не цитата из спецификации Therac-25.
+
+== Therac-25: промежуточные выводы
+
+* Редкое сочетание условий может иметь катастрофические последствия.
+* Повторение обычных сценариев не гарантирует проверки опасного состояния.
+* Что помогло бы? Проверка инвариантов, анализ взаимодействий, независимые аппаратные блокировки.
+* Безопасность требует нескольких защит; ни один отдельный метод не даёт универсальной гарантии.
+
+// Не утверждаем, что один дополнительный тест или TLA+ непременно предотвратил бы все аварии.
+
+== Трудно воспроизвести — не значит «случайно»
+
+* Скрытое состояние и порядок событий могут определять результат.
+* Повтор тех же видимых действий не всегда воспроизводит те же условия.
+* *Гейзенбаг* — дефект, проявление которого исчезает или меняется при попытке его исследовать, например при добавлении логирования или отладчика.
+
+== Приложение «Калькулятор»
+
+// Source: https://commons.wikimedia.org/wiki/File:Windows_11_Calculator_in_light_mode.png
+// Original: https://upload.wikimedia.org/wikipedia/commons/0/01/Windows_11_Calculator_in_light_mode.png
+// Attribution: Microsoft Corporation; screenshot uploaded by Paowee (2025-05-23).
+// License: MIT/Expat, per Commons. License notice included in LICENSES.txt. Unchanged.
+[cols="35a,65a",frame=none,grid=none]
+|===
+|image::windows11-calculator.png[Калькулятор Windows 11,width=322]
+|
+* Задача: *протестировать*.
+* Вопрос: *как?*
+* Что означает «работает правильно»?
+
+[.fragment]
+Начнём с предложений аудитории. Что именно доказывает каждый предложенный тест?
+|===
+
+== Баг ли это?
+
+// Source article: https://news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml
+// Original: https://news-cdn.softpedia.com/images/news2/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559-2.jpg
+// Attribution: Softpedia / Bogdan Popa (article, 2018-04-05); screenshot credited to Softpedia.
+// Copyright: SoftNews NET SRL / Microsoft UI. No open license stated; included for discussion of this exact screenshot.
+// Downloaded unchanged. No claim of CC or public-domain licensing.
+image::calculator-bug.jpg[Скриншот исторической ошибки Windows Calculator,width=850]
+
+* Исторический пример: `√4 − 2` давало очень маленькое ненулевое число.
+* Softpedia сообщила об исправлении в тестовой сборке Windows 10 в апреле 2018 года.
+
+== Откуда берётся маленький остаток?
+
+// Primary source: Raymond Chen, The Windows Calculator no longer generates tiny errors...
+// https://devblogs.microsoft.com/oldnewthing/20180704-00/?p=99165/
+// Background: https://devblogs.microsoft.com/oldnewthing/20160628-00/?p=93765
+* Приближённое вычисление корня может дать `2 + ε`.
+* Вычитание точного `2` оставляет `ε`.
+* Вычитание близких приближённых величин может уничтожить значащие цифры и выявить накопленную погрешность: *catastrophic cancellation*.
+* Для точного результата `0` относительная ошибка не определена; обсуждаем абсолютный остаток.
+
+// В этом историческом случае использовалась библиотека арифметики повышенной точности.
+// Это НЕ демонстрация того, что IEEE 754 sqrt(4.0) обязан дать неточный результат.
+
+== Какую арифметику обещает калькулятор?
+
+* Интерфейс к определённой численной модели, включая её погрешности?
+* Пользовательский инструмент, который дополнительно распознаёт точные частные случаи?
+* Какие требования зададим к точности и отображению результата?
+* Можно ли просто заменять маленькие числа нулём? Что тогда станет с вычислением `10⁻³⁰`?
+
+[.fragment]
+В 2018 году Microsoft сообщила о точном вычислении ряда корней и степеней с целым результатом. Это осознанное решение о поведении продукта.
+
+== System Under Test (SUT): границы проверяемой системы
+
+* Вычислительная функция: проверяем аргументы и возвращаемое значение.
+* Движок калькулятора: добавляются память, режим, незавершённая операция.
+* Приложение: кнопки, ввод с клавиатуры, форматирование, история.
+* Установка целиком: ОС, локаль, доступность, устройства ввода.
+
+[.fragment]
+Один продукт — несколько разумных границ SUT. Каждый тест отвечает на свой вопрос.
+
+== Flashback: Mars Climate Orbiter
+
+[quote]
+«В наших границах всё работало!»
+
+* Один компонент выдаёт числовой импульс.
+* Другой компонент принимает числовой импульс.
+* На границе теряются *единицы измерения*.
+
+[.fragment]
+Корректность компонентов при разных предположениях не даёт корректности их композиции.
+
+// Ироническая реплика — НЕ историческая цитата и НЕ утверждение, что MCO был хорошо протестирован.
+// В расследовании как раз отмечены недостатки проверки сквозного взаимодействия.
+// https://discovery.larc.nasa.gov/discovery/PDF_FILES/mars_climate_orbiter_phaseII.pdf
 
 == Зависимости и принятые предположения
 
-// TODO
+* Что мы считаем корректным: математическую библиотеку, runtime, ОС, процессор?
+* Какие условия среды фиксируем: версию, локаль, часовой пояс, доступность сети?
+* Что включаем в проверку, а что принимаем как предположение?
+* Может ли изменение зависимости нарушить наше заключение?
+
+[.fragment]
+«Доверяем библиотеке» означает «не проверяем её заново в этом эксперименте». Это не утверждение о её безошибочности.
 
 == Абстрактная модель: состояние, вход, среда, результат
 
-// TODO
+[graphviz]
+----
+digraph G {
+  graph [dpi=150];
+  rankdir=LR;
+ // splines=line;
+  nodesep=0.5;
+  ranksep=0.8;
+
+  node [fontsize=18];
+  edge [arrowsize=0.9];
+
+  input  [shape=plaintext, label=<<I>I</I>>];
+  output [shape=plaintext, label=<<I>O</I>>];
+
+  subgraph cluster0 {
+    label=<<I>E</I>>;
+    fontsize=18;
+    labeljust=l;
+    style="dashed,rounded";
+    margin=20;
+
+    before [
+      shape=rectangle,
+      style=rounded,
+      width=1.2,
+      height=0.6,
+      label=<<I>S</I><SUB>n</SUB>>
+    ];
+ }
+    action [
+      shape=point,
+      width=0.18,
+      xlabel=<<I>F</I>>
+    ];
+
+    after [
+      shape=rectangle,
+      style=rounded,
+      width=1.2,
+      height=0.6,
+      label=<<I>S</I><SUB>n+1</SUB>>
+    ];
+
+    before -> action [style=dashed, weight=10];
+    action -> after  [style=dashed, weight=10];
+
+
+  input -> action;
+  action -> output;
+}
+----
+
+[stem]
+++++
+\Huge
+(S_{n+1}, O) = F(S_n, I, E)
+++++
+
+
+* stem:[S] -- *state*:  память калькулятора, режим, введённое число, ожидающая операция.
+* stem:[I] -- *input*: нажатие кнопки, команда API, событие.
+* stem:[E] -- *environment*: локаль, время, ответы зависимостей, порядок событий.
+* stem:[O] -- *output*: отображаемое значение, ответ, изменение внешнего состояния.
+
+Для недетерминированной системы одному условию могут соответствовать несколько допустимых переходов.
+
+== Один экран — разные состояния
+
+* На экране обоих калькуляторов — `0`.
+* У первого в памяти `M = 0`, у второго `M = 42`.
+* Одинаковое действие `MR` приводит к разным результатам.
+
+[.fragment]
+Скриншот не описывает полное состояние. Для stateful-систем проверяем также *последовательности* действий.
 
 == Спецификация и тестовый оракул
 
-// TODO
+* *Спецификация:* какое поведение допустимо при заданных условиях.
+* *Оракул:* как конкретный эксперимент решает, соответствует ли результат ожиданию.
+* Источники ожидания: рассчитанный пример, независимая реализация, свойство, предметный эксперт.
+* Переписать алгоритм реализации в тест — значит рисковать повторением той же ошибки.
+
+[.fragment]
+Для stem:[\sqrt{4} − 2] ответ зависит и от математического результата, и от заявленных требований к точности.
 
 == Управляемость и наблюдаемость системы
 
-// TODO
+[cols="1a,1a",options="header"]
+|===
+|Управляемость |Наблюдаемость
+|Можем установить нужную память, режим, время и ответы зависимостей.
+|Можем увидеть результат, состояние памяти, ошибку и необходимые диагностические события.
+|Можем воспроизвести нужную последовательность действий.
+|Можем отличить корректный исход от ошибочного.
+|===
+
+* Наблюдение способно влиять на время и порядок событий.
+* Чем меньше видно с выбранной границы, тем осторожнее вывод о внутреннем состоянии.
 
 == Демо: как протестировать калькулятор?
 
-// TODO
+
+* Какие операции, режимы и последовательности поддерживаются?
+* Каковы диапазон чисел, точность, округление и формат вывода?
+* Что происходит при делении на ноль, переполнении и недопустимом вводе?
+* Что сохраняется между операциями, очистками и перезапусками?
+* Что именно проверяем: функцию, движок, UI или приложение в среде?
+* Как устанавливаем исходное состояние и определяем ожидаемый результат?
 
 == Arrange–Act–Assert
 
-// TODO
+[source,text]
+----
+Arrange:
+    новый калькулятор в стандартном режиме
+    память M = 42, экран = 0
+
+Act:
+    нажать MR
+
+Assert:
+    на экране 42
+    память по-прежнему содержит 42
+----
+
+Воспроизводимый тест описывает *исходное состояние*, *воздействие* и *проверяемое ожидание*.
 
 == Given–When–Then и BDD
 
-// TODO
+[source,gherkin]
+----
+Scenario: Recall a stored number
+  Given the calculator memory contains 42
+    And the display shows 0
+  When the user recalls the memory
+  Then the display shows 42
+    And the memory still contains 42
+----
 
-== Сложность подготовки состояния и восстановление среды
+* Given–When–Then удобно сопоставить с Arrange–Act–Assert.
+* BDD включает совместное уточнение поведения через понятные примеры.
+* Одинаковая форма сценария не гарантирует ясной спецификации.
 
-// TODO
+== Почему Arrange бывает сложнее Act?
 
-== Пирамида тестирования
+* Нужное состояние может быть достижимо только после длинной истории.
+* Данные распределены между приложением, БД и внешними сервисами.
+* Часы, случайность, фоновые задачи и порядок событий влияют на результат.
+* Состояние должно быть допустимым: прямое изменение БД может обойти важные ограничения.
 
-// TODO
+[.fragment]
+Чтобы воспроизвести ошибку Therac-25, недостаточно задать видимые параметры лечения: важны внутреннее состояние и момент действия.
+
+== Восстановление среды
+
+* Явно создаём исходные данные и зависимости.
+* После проверки освобождаем ресурсы и устраняем побочные эффекты, в том числе при падении теста.
+* Проверяем, не зависят ли тесты от порядка запуска и общей памяти.
+* Сохраняем данные для воспроизведения: вход, seed, версии, последовательность действий.
+
+[.fragment]
+Тест, прошедший после другого теста, мог получить часть своего Arrange «в наследство».
+
+== The testing pyramid
+
+// Source for this English block: user-provided QA101.zip / QA101/3 The Pyramid.pptx.
+// Author: Ivan Ponomarev. Text kept in English. Native diagrams transcribed to SVG.
+// Slides 10, 11, 13, 14, 15 omitted because they explicitly discuss mocks/schools.
+// Slide 21 is represented by the existing Noah Sussman X embed below.
+
+== Martin Fowler’s pyramid
+
+// Source: QA101/3 The Pyramid.pptx, slide 2, embedded picture (unchanged).
+// Original reference printed on slide: https://martinfowler.com/bliki/TestPyramid.html
+// Image creator/license not specified in the supplied PPTX; no new license asserted.
+image::qa101-2.png[Martin Fowler’s pyramid,width=900]
+
+https://martinfowler.com/bliki/TestPyramid.html
+
+== Alister Scott’s pyramid
+
+// Source: QA101/3 The Pyramid.pptx, slide 3, embedded picture (unchanged).
+// Attribution: Alister Scott / WatirMelon, as identified in the source graphic.
+// Reference: https://alisterscott.github.io/TestingPyramids.html
+image::qa101-3.jpg[Alister Scott’s pyramid,width=850]
+
+https://alisterscott.github.io/TestingPyramids.html
+
+== Hierarchy of software components (by size & complexity)
+
+// Source: QA101/3 The Pyramid.pptx, slide 4. Labels retained; layout converted to a table.
+[cols="1",frame=all,grid=rows]
+|===
+|Applications
+|Services
+|Components
+|Functions and classes
+|===
+
+== Kinds of tests == the size of SUT
+
+_Roughly speaking_
+
+* Unit tests test functions and classes
+* Component test tests components (combinations of classes)
+* Integration test tests services / APIs
+* E2e test tests application as a whole
+
+The higher the level, the bigger is the piece we’re testing
+
+== The Confusion About Testing Terminology
+
+// Quotation already supplied by the user in QA101, slide 6.
+[quote,Martin Fowler]
+____
+“Talking about different test classifications is always difficult. What I mean when I talk about unit tests can be slightly different from your understanding. With integration tests it's even worse.”
+____
+
+https://martinfowler.com/articles/practical-test-pyramid.html#TheConfusionAboutTestingTerminology
+
+== SUT & dependencies
+
+No component in software can function in isolation. Just like power supply is needed for every electronic component, every software component needs external services or _dependencies_
+
+// Source: QA101/3 The Pyramid.pptx, slide 7. Attribution: Ivan Ponomarev.
+// Diagram converted from native PPTX shapes to SVG; coordinates and labels retained.
+image::qa101-diagram-7.svg[SUT and dependencies,width=600,height=230]
+
+* This picture works on every level.
+* At the “unit” level dependencies are other units. At the service level they are other services (such as Oracle Database)
+* Dependencies can be self-made or 3rd-party. Neither of which guarantees them to be bug-free.
+
+== Reality is more complex…
+
+DAG of dependencies
+
+// Source: QA101/3 The Pyramid.pptx, slide 8. Attribution: Ivan Ponomarev. Converted to SVG.
+image::qa101-diagram-8.svg[DAG of dependencies,width=1000,height=400]
+
+This picture still works on all the levels: Spring components within a Spring application…. Services in microservice architecture….
+
+== How do we test things in isolation?
+
+Spin up only the independent “slice” of the system!
+
+// Source: QA101/3 The Pyramid.pptx, slide 9. Attribution: Ivan Ponomarev. Converted to SVG.
+image::qa101-diagram-9.svg[Independent slice of the system,width=1100,height=520]
+
+== “Full e2e”: not always possible outside of production
+
+// Source: QA101/3 The Pyramid.pptx, slide 12. Attribution: Ivan Ponomarev. Converted to SVG.
+image::qa101-diagram-12.svg[Full end-to-end system,width=1100,height=540]
+
+== Test flakiness
+
+Flaky test: test fails, but it doesn’t mean that there’s a bug in the system
+
+// Original wording retained from QA101 slide 16. Editorial note: an intermittent failure
+// can also expose a real product bug; this sentence is not a complete definition of flakiness.
+
+== The law of testing
+
+The bigger the test, the higher is the “flakiness”
+
+* When many components are involved, some of those which are not part of the SUT may fail
+* It takes more time to execute
+* Network may fail
+* Asynchronous communication is always flaky → see https://inponomarev.github.io/mocks-talk/index-en.html#/_thought_experiment_limitations_of_asynchronous_tests
+
+// QA101 slide 17: title and wording intentionally preserved verbatim at the author's request.
+// Editorial note for later discussion: "always flaky" and "law" are not universal guarantees.
+
+== Обоснование пирамиды с точки зрения вероятностей
+
+Вероятность ложно-негативного результата: грубое приближение
+
+[stem]
+++++
+\Huge
+1 - (1-P)^N \simeq PN
+++++
+
+* stem:[P] - вероятность "ложного падения" одного теста (в целом малое значение)
+* stem:[N] - количество тестов
+* Чем "крупнее" (выше по пирамиде) тест, тем выше значение stem:[P].
+* Таким образом, чтобы держать под контролем общую вероятность падения, мы можем позволить себе тем меньшее число тестов, чем тесты "крупнее"
+
+== Thus the pyramid: the higher the level, the less is the number of tests!
+
+// Source: QA101/3 The Pyramid.pptx, slide 19. Embedded picture unchanged.
+// Attribution: Alister Scott / WatirMelon, as identified in the source graphic.
+// Reference: https://alisterscott.github.io/TestingPyramids.html
+image::qa101-19.jpg[Testing pyramid,width=800]
+
+In no way this should be considered as an exhaustive list of “levels”
+
+== What not to do (antipattern, poor culture)
+
+// Source: QA101/3 The Pyramid.pptx, slide 20. Embedded picture unchanged.
+// Attribution: Alister Scott / WatirMelon, as identified in the source graphic.
+// Reference: https://alisterscott.github.io/TestingPyramids.html
+image::qa101-20.jpg[Software testing ice-cream cone anti-pattern,width=480]
+
+== Пирамида как серия фильтров
+
+// Source: QA101/3 The Pyramid.pptx, slide 21, Noah Sussman's approach.
+// Attribution: Noah Sussman. Original drawing: https://x.com/noahsussman/status/836612175707930625
+// The embedded source picture is available locally as images/qa101-21.jpg for offline use.
+:x-post-url: https://x.com/noahsussman/status/836612175707930625
+:x-post-scale: 1.3
+include::x-post.adoc[]
+
+// Six slides copied from https://inponomarev.github.io/csa-hb/#/21 through #/26
+// AsciiDoc source: https://github.com/inponomarev/csa-hb/blob/master/src/main/asciidoc/csa.adoc
+// Author: Ivan Ponomarev. Existing slide content retained.
+
+[transition="fade-out, slide-in"]
+== Типовой конвейер сборки
+
+{nbsp} +
+{nbsp}
+
+// Source: https://inponomarev.github.io/csa-hb/images/pipeline2.svg
+// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
+image::pipeline2.svg[{image-100-width}]
+
+[transition="fade-out, fade-in"]
+== Типовой конвейер сборки
+
+«Фильтрующая способность» +
+{nbsp}
+
+// Source: https://inponomarev.github.io/csa-hb/images/raising2.svg
+// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
+image::raising2.svg[{image-80-width}]
+
+
+// Source: https://inponomarev.github.io/csa-hb/images/pipeline2.svg
+// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
+image::pipeline2.svg[{image-100-width}]
+
+
+[transition="fade-in, slide-out"]
+== Типовой конвейер сборки
+
+Сложность, стоимость, +
+время работы, вероятность сбоя
+
+// Source: https://inponomarev.github.io/csa-hb/images/raising2.svg
+// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
+image::raising2.svg[{image-80-width}]
+
+// Source: https://inponomarev.github.io/csa-hb/images/pipeline2.svg
+// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
+image::pipeline2.svg[{image-100-width}]
+
+
+
+[transition="fade-out, slide-in"]
+== Многоступенчатый фильтр
+
+{nbsp}
+
+// Source: https://inponomarev.github.io/csa-hb/images/water-filtration.jpg
+// Attribution: Proaudio55, CC BY-SA 3.0. Source photograph: https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG ; license: https://creativecommons.org/licenses/by-sa/3.0/ ; resized copy from csa-hb, no further changes.
+image::water-filtration.jpg[{image-50-width}]
+
+[transition="fade-out, fade-in"]
+== Многоступенчатый фильтр
+
+
+Размер пропускаемого загрязнения +
+Пропускная способность
+
+// Source: https://inponomarev.github.io/csa-hb/images/decreasing.svg
+// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
+image::decreasing.svg[{image-40-width}]
+
+// Source: https://inponomarev.github.io/csa-hb/images/water-filtration.jpg
+// Attribution: Proaudio55, CC BY-SA 3.0. Source photograph: https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG ; license: https://creativecommons.org/licenses/by-sa/3.0/ ; resized copy from csa-hb, no further changes.
+image::water-filtration.jpg[{image-40-width}]
+
+
+[transition="fade-in, slide-out"]
+== Многоступенчатый фильтр
+
+Сложность, стоимость +
+{nbsp}
+
+// Source: https://inponomarev.github.io/csa-hb/images/raising.svg
+// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
+image::raising.svg[{image-40-width}]
+
+
+// Source: https://inponomarev.github.io/csa-hb/images/water-filtration.jpg
+// Attribution: Proaudio55, CC BY-SA 3.0. Source photograph: https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG ; license: https://creativecommons.org/licenses/by-sa/3.0/ ; resized copy from csa-hb, no further changes.
+image::water-filtration.jpg[{image-40-width}]
 
 == Итоги
 
-// TODO
+* Проверка начинается с определения границ системы и ожидаемого поведения.
+* Вход включает состояние и среду, а не только аргументы функции.
+* Каждый тест требует подготовки, воздействия и оракула.
+* Изменение масштаба SUT меняет стоимость проверки и видимость причин отказа.
+* Несколько способов проверки дают разные свидетельства, каждое со своими ограничениями.
+
+== Вопрос перед следующей лекцией
+
+У калькулятора два 32-битных операнда: уже stem:[2^{64}] пар значений.
+
+Добавим операции, режимы, память и последовательности нажатий.
+
+*Как выбрать конечный набор тестов, если проверить всё невозможно?*
