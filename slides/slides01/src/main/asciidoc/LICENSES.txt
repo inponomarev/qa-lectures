@@ -19,6 +19,10 @@ post-office.jpg — Mary and Angus Hogg, CC BY-SA 2.0. Unchanged.
 https://commons.wikimedia.org/wiki/File:Dailly_Post_Office_-_geograph.org.uk_-_683536.jpg
 https://creativecommons.org/licenses/by-sa/2.0/
 
+dijkstra.jpg — Hamilton Richards, 2002, CC BY-SA 3.0. Unchanged.
+https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
 therac25.png — Unknown author. Commons gives source as Newspaper and labels the work PD-USGov/public domain. Original authorship is not documented on the file page; this package reproduces that attribution without independently verifying the copyright history.
 https://commons.wikimedia.org/wiki/File:Therac_25.png
 
