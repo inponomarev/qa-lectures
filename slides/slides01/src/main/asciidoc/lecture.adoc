@@ -52,10 +52,10 @@ include::x-post.adoc[]
 * *1870-е:* термин *bug* встречается у Эдисона применительно к проблемам систем телеграфной связи.
 * 1892 Standard Electrical Dictionary defined a bug as “a fault or trouble in the connections or working of electric apparatus”.
 * *1947:* команда Harvard Mark II вклеивает найденного в реле мотылька в журнал: «First actual case of bug being found» — шутка на основе уже существовавшего термина.
-* См. https://americanhistory.si.edu/collections/object/nmah_334663,  https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
 |===
+https://americanhistory.si.edu/collections/object/nmah_334663,  https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug
 
-== 1080е: Therac-25
+== 1980е: Therac-25
 
 // Source: https://commons.wikimedia.org/wiki/File:Therac_25.png
 // Original: https://upload.wikimedia.org/wikipedia/commons/5/5c/Therac_25.png
@@ -69,8 +69,8 @@ include::x-post.adoc[]
 |image::therac25.png[Therac-25,width=370]
 |
 * Therac-25 -- медицинский ускоритель для лучевой терапии, выпущенный в 1982 году. В отличие от предшественника Therac-20, системы безопасности в большей степени контролировались компьютером.
-* Управляющее ПО было написано одним человеком на *ассемблере PDP-11*.
-* Шесть машин в Канаде и 5 в США.
+* Управляющее ПО было написано одним человеком на ассемблере PDP-11.
+* Шесть машин в Канаде и пять в США.
 * В 1985–1987 годах — шесть известных аварий с тяжёлым переоблучением, смертями и серьёзными травмами.
 
 |===
@@ -105,7 +105,8 @@ include::x-post.adoc[]
 * Система может продолжить работу в опасной конфигурации.
 
 [.fragment]
-*Раз в 256 инкрементов возникает ноль. Это не означает аварию при каждом 256-м сеансе.*
+*Раз в 256 инкрементов возникает ноль. +
+Это не означает аварию при каждом 256-м сеансе.*
 
 == Какое свойство должно выполняться?
 
@@ -137,7 +138,6 @@ include::x-post.adoc[]
 
 == 1990е: Mars Climate Orbiter
 
-// TODO
 // Source: https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_2.jpg
 // Original: https://upload.wikimedia.org/wikipedia/commons/1/19/Mars_Climate_Orbiter_2.jpg
 // Attribution: NASA/JPL/Corby Waste. License: public domain (NASA), per Commons. Unchanged.
@@ -163,36 +163,54 @@ include::x-post.adoc[]
 * NASA указывало *$235,9 млн* на разработку и эксплуатацию двух аппаратов программы: orbiter и lander, без запусков и Deep Space 2.
 * Потеря аппарата означает потерю запланированных наблюдений и многолетней работы команды.
 * Для учёного, работающего над подобной программой, шанс на запуск и проведение миссии зачастую представляется один раз за карьеру.
-ы
 
 
-== 2000е: Sprit & Opportunity Mars rovers FLASH anomaly
+== 2000е: Spirit & Opportunity Mars rovers FLASH anomaly
 
 
 // https://www.cs.princeton.edu/courses/archive/fall11/cos109/mars.rover.pdf
 // https://llis.nasa.gov/lesson/1483
-<TODO иллюстрация с ровером Spirit>
-
+// Source: https://commons.wikimedia.org/wiki/File:NASA_Mars_Rover.jpg
+// Original: https://upload.wikimedia.org/wikipedia/commons/d/d8/NASA_Mars_Rover.jpg
+// Attribution: NASA/JPL/Cornell University, Maas Digital LLC (PIA04413). License: public domain (NASA), per Commons. Unchanged.
+// Artist's concept of a Mars Exploration Rover; Spirit and Opportunity are identical.
+[cols="45a,55a",frame=none,grid=none]
+|===
+|image::spirit-rover.jpg[Марсоход Spirit — изображение художника,width=610]
+|
 * Марсоход Spirit, 21 января 2004 года, на 18-й марсианский день миссии (Sol 18).
 * После успешной посадки и начала работы, внезапно перестал передавать штатную телеметрию.
 * Как показало исследование, аппарат перешёл в бесконечный цикл перезагрузки.
+|===
 
-== 2010е: Sprit & Opportunity Mars rovers FLASH anomaly
+== 2000е: Spirit & Opportunity Mars rovers FLASH anomaly
 
-<TODO иллюстрация? >
-
+// Source: https://commons.wikimedia.org/wiki/File:MER-2_On_Lander_Prelaunch_PIA04849.jpg
+// Original: https://upload.wikimedia.org/wikipedia/commons/3/39/MER-2_On_Lander_Prelaunch_PIA04849.jpg
+// Attribution: NASA/JPL/KSC (PIA04849). License: public domain (NASA), per Commons. Unchanged.
+// MER-2 (Spirit) reopened before launch to remove a circuit board; unrelated to the FLASH anomaly.
+[cols="45a,55a",frame=none,grid=none]
+|===
+|image::spirit-prelaunch.jpg[Spirit перед запуском,width=610]
+|
 * Каждый новый файл требовал дополнительной памяти для метаданных.
 * Удаление файла не приводило к освобождению соответствующей оперативной памяти.
 * При перезагрузке компьютера структуры данных восстанавливались в оперативной памяти по содержимому каталогов на флеш-памяти.
 * Перезагрузка, которая должна была спасти при переполнениях/утечках памяти, не помогала.
+|===
 
-== Spitit & Opportunity: итог
+== Spirit & Opportunity: итог
 
-<TODO иллюстрация-- какаянибудь красивая панорама Марса со Sprit или Opportunity >
+// Source: https://commons.wikimedia.org/wiki/File:Everest_Panorama_from_Mars.jpg
+// Original: https://upload.wikimedia.org/wikipedia/commons/0/03/Everest_Panorama_from_Mars.jpg
+// Attribution: NASA/JPL-Caltech/Cornell (PIA03095). License: public domain (NASA), per Commons.
+// Downloaded as the 3840px rendition generated by Commons (original is 22348px wide).
+image::spirit-panorama.jpg[Панорама Марса с вершины Husband Hill — снимок Spirit,width=1500]
+
 * Специальный отладочный режим (Crippled Mode) позволял запускать систему без монтирования FLASH-диска.
 * FLASH-диск отформатирован, ПО обновлено
 * Сигнал до Марса проходит за 11 мин, каждая итерация занимает минимум 22 минуты
-* По словам разработчиков, без Crippled Mode миссия была бы потеряна. В итоге, оба марсохода многократно перевыполнили изначальный план продоложительности миссий.
+* По словам разработчиков, без Crippled Mode миссия была бы потеряна. В итоге, оба марсохода многократно перевыполнили изначальный план продолжительности миссий.
 
 == Можно ли было обнаружить ошибку заранее?
 * Постепенное уменьшение оперативной памяти фиксировалось, но
@@ -204,11 +222,19 @@ include::x-post.adoc[]
 // https://www.oig.ca.gov/wp-content/uploads/2019/05/Special-Report-California-Department-of-Corrections-and-Rehabilitations-Implementation-of-the-Non-Revocable-Parole-Program.pdf
 // https://www.latimes.com/archives/la-xpm-2011-may-26-la-me-prisons-20110526-story.html
 
-<TODO превратить в plantuml sequence diagram
-1. Пенитенциарное ведомство (CDCR) еженедельно отправляло в Министерство юстиции штата (DOJ) список заключённых и условно освобождённых.
-2. DOJ возвращало сведения об арестах и судимостях из своей информационной системы ACHS.
-если надо, разбить на два слайда
->
+[plantuml, cdcr-doj, svg]
+----
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontSize 30
+participant "Пенитенциарное ведомство (CDCR)" as CDCR
+participant "Министерство юстиции штата (DOJ)" as DOJ
+CDCR -> DOJ : еженедельно: список заключённых и условно освобождённых
+DOJ --> CDCR : сведения об арестах и судимостях из системы ACHS
+@enduml
+----
+
 * Система "California Static Risk Assessment" определяет риск повторного совершения преступления по шкале от 1 до 5, лица с низким риском отпускаются из переполненных тюрем
 * Внешняя система содержала сведения об арестах, но зачастую не содержала сведений о результатах судебного разбирательства.
 * Отсутствие данных интерпретировалось как отсутствие судимости
@@ -216,12 +242,20 @@ include::x-post.adoc[]
 
 == 2010е годы, Великобритания: Horizon scandal
 
-<TODO: иллюстрация Public domain / creative commons>
+// Source: https://commons.wikimedia.org/wiki/File:Dailly_Post_Office_-_geograph.org.uk_-_683536.jpg
+// Original: https://upload.wikimedia.org/wikipedia/commons/5/51/Dailly_Post_Office_-_geograph.org.uk_-_683536.jpg
+// Attribution: Mary and Angus Hogg, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/ . Unchanged.
+// Illustrative: Dailly (South Ayrshire), NOT the Dalmellington branch described on the slide.
+[cols="30a,70a",frame=none,grid=none]
+|===
+|image::post-office.jpg[Сельское почтовое отделение в Шотландии,width=398]
+|
 * В 2015 году сотрудница почтового отделения в Далмеллингтоне (Шотландия) переводила наличные между основным и выездным отделениями
-* Каждая сумка с наличными имела уникальный штрихкод. Она отсканировала сумку, содержащую £8 000.
-* В результате, по системе Horizon выездное отделение "получило" £32000 (зафиксировано в "недостачу" в £24000). Причина: нарушение идемпотентности в случае отмены операции по тайм-ауту
+* Каждая сумка с наличными имела уникальный штрихкод. Она отсканировала сумку, содержащую £8{nbsp}000.
+* В результате, по системе Horizon выездное отделение "получило" £32{nbsp}000 (зафиксирована "недостача" в £24{nbsp}000). Причина: нарушение идемпотентности в случае отмены операции по тайм-ауту
 * 112 подобных случаев в 88 отделениях за  пять лет. Были и другие баги.
 * Post Office подавала в суд на руководителей почтовых отделений.
+|===
 
 == Результат
 
