@@ -571,7 +571,7 @@ include::diagrams/dag.dot[]
 
 == Как тестировать компоненты в изоляции?
 
-Граница теста -- только "срез" системы!
+Граница теста -- "срез" системы
 
 [graphviz,dag-slice,format=svg,width=1300]
 ----
@@ -599,33 +599,44 @@ include::diagrams/state-transition.dot[]
 
 [stem]
 ++++
-\Huge
+\LARGE
 (S_{n+1}, O) = F(S_n, I, E)
 ++++
-
 
 * stem:[S] -- *state*:  память калькулятора, режим, введённое число, ожидающая операция.
 * stem:[I] -- *input*: нажатие кнопки, команда API, событие.
 * stem:[E] -- *environment*: локаль, время, ответы зависимостей, порядок событий.
 * stem:[O] -- *output*: отображаемое значение, ответ, изменение внешнего состояния.
 
-Для недетерминированной системы одному условию могут соответствовать несколько допустимых переходов.
+== Абстрактная модель: детерминированность и воспроизводимость
+
+[stem]
+++++
+\LARGE
+(S_{n+1}, O) = F(S_n, I, E)
+++++
+
+* stem:[F] -- детерминированный, воспроизводимый переход (при тех же входах -- всегда тот же выход).
+* Компьютеры -- детерминированные машины, при *полностью* заданных stem:[S_n, I, E] результат один и тот же (например, результат датчика случайных чисел определяется seed-значением).
+* Если полное описание stem:[S_n, I, E] невозможно, систему приходится рассматривать как недетерминированную.
+
+== Один вывод — разные внутренние состоянияы
+
+* На экране обоих калькуляторов -- 2:
+** у первого -- в результате набора двойки с клавиатуры,
+** у второго -- в результате вычисления stem:[\sqrt{4}].
+* Одинаковое действие "вычти 2" приводит к разным результатам.
 
 == Один вывод — разные внутренние состояния
 
-* На экране обоих калькуляторов -- `2`.
-* У первого -- 2 в результате ввода двойки, у второго -- в результате вычисления stem:[\sqrt{4}].
-* Одинаковое действие вычитания 2 приводит к разным результатам.
-
-== Один вывод — разные внутренние состояния
-
-* На экране обоих калькуляторов — `0`.
-* У первого в памяти `M = 0`, у второго `M = 42`.
+* На экране обоих калькуляторов — `0`:
+** у первого в памяти `M = 0`
+** у второго `M = 42`
 * Одинаковое действие `MR` приводит к разным результатам.
 
 *Пользовательский вывод (экран) не описывает полное состояние системы!*
 
-== "Тестируемость" системы = управляемость + наблюдаемость
+== Тестируемость = управляемость + наблюдаемость
 
 [cols="1a,1a"]
 |===
@@ -639,16 +650,12 @@ include::diagrams/state-transition.dot[]
 * Наблюдение способно влиять на время и порядок событий.
 * Чем меньше видно с выбранной границы, тем осторожнее вывод о внутреннем состоянии.
 
+== Arrange–Act–Assert
 
-== Демо: как протестировать калькулятор?
-
-
-* Какие операции, режимы и последовательности поддерживаются?
-* Каковы диапазон чисел, точность, округление и формат вывода?
-* Что происходит при делении на ноль, переполнении и недопустимом вводе?
-* Что сохраняется между операциями, очистками и перезапусками?
-* Что именно проверяем: функцию, движок, UI или приложение в среде?
-* Как устанавливаем исходное состояние и определяем ожидаемый результат?
+[graphviz]
+----
+include::diagrams/state-transition-aaa.dot[]
+----
 
 == Arrange–Act–Assert
 
@@ -682,7 +689,7 @@ Scenario: Recall a stored number
 
 * Given–When–Then удобно сопоставить с Arrange–Act–Assert.
 * BDD включает совместное уточнение поведения через понятные примеры.
-* Одинаковая форма сценария не гарантирует ясной спецификации.
+* Заданная форма сценария не гарантирует ясной спецификации.
 
 == Почему Arrange бывает сложнее Act?
 
@@ -690,216 +697,69 @@ Scenario: Recall a stored number
 * Данные распределены между приложением, БД и внешними сервисами.
 * Часы, случайность, фоновые задачи и порядок событий влияют на результат.
 * Состояние должно быть допустимым: прямое изменение БД может обойти важные ограничения.
+* Подготовка тестовой среды может занимать часы и дни.
 
 [.fragment]
 Чтобы воспроизвести ошибку Therac-25, недостаточно задать видимые параметры лечения: важны внутреннее состояние и момент действия.
 
 == Восстановление среды
 
-* Явно создаём исходные данные и зависимости.
-* После проверки освобождаем ресурсы и устраняем побочные эффекты, в том числе при падении теста.
-* Проверяем, не зависят ли тесты от порядка запуска и общей памяти.
-* Сохраняем данные для воспроизведения: вход, seed, версии, последовательность действий.
+* Тест, прошедший после другого теста, может получить часть своего Arrange «в наследство».
+** Нужную часть состояния желательно переиспользовать
+** Ненужную часть состояния нужно переписать
+* В идеале, *тесты не должны зависеть от порядка запуска*
+** JUnit по умолчанию использует "обфусцированный, но детерминированный" порядок запуска (тесты запускаются не в порядке их объявления в классе, добавление или перименование может изменить порядок)
+** Есть также режим перетасовки тестов при каждом запуске
 
-[.fragment]
-Тест, прошедший после другого теста, мог получить часть своего Arrange «в наследство».
+== Жизненный цикл фикстур
 
-== Спецификация и тестовый оракул
+[gnuplot,fixtures-gantt,format=svg,width=1500,height=560]
+----
+include::gnuplot/fixtures-gantt.gp[]
+----
 
-* *Спецификация:* какое поведение допустимо при заданных условиях.
-* *Оракул:* как конкретный эксперимент решает, соответствует ли результат ожиданию.
-* Источники ожидания: рассчитанный пример, независимая реализация, свойство, предметный эксперт.
-* Переписать алгоритм реализации в тест — значит рисковать повторением той же ошибки.
+* Чем шире область, тем реже подготовка, но тем больше тестов делят одно состояние.
 
-[.fragment]
-Для stem:[\sqrt{4} − 2] ответ зависит и от математического результата, и от заявленных требований к точности.
+== Жизненный цикл фикстур в разных фреймворках
 
-
-
-== The testing pyramid
-
-== Martin Fowler’s pyramid
-
-// Reference: https://martinfowler.com/bliki/TestPyramid.html
-// Image creator/license not specified.
-image::qa101-2.png[Martin Fowler’s pyramid,width=900]
-
-https://martinfowler.com/bliki/TestPyramid.html
-
-== Alister Scott’s pyramid
-
-// Attribution: Alister Scott / WatirMelon.
-// Reference: https://alisterscott.github.io/TestingPyramids.html
-image::qa101-3.jpg[Alister Scott’s pyramid,width=850]
-
-https://alisterscott.github.io/TestingPyramids.html
-
-== Hierarchy of software components (by size & complexity)
-
-[cols="1",frame=all,grid=rows]
 |===
-|Applications
-|Services
-|Components
-|Functions and classes
+a|
+
+[cols="12,22,22,22,22"]
+!===
+!
+! *TestNG* footnote:[https://testng.org/annotations.html[testng.org/annotations.html]]
+! *JUnit 6* footnote:[https://docs.junit.org/current/writing-tests/annotations.html[docs.junit.org/current/writing-tests/annotations.html]]
+! *pytest* footnote:[https://docs.pytest.org/en/stable/how-to/fixtures.html[docs.pytest.org/en/stable/how-to/fixtures.html]]
+! *Jest* footnote:[https://jestjs.io/docs/setup-teardown[jestjs.io/docs/setup-teardown]]
+
+! *suite*
+! `@BeforeSuite` `@AfterSuite`
+! `@BeforeSuite` `@AfterSuite`
+! `scope="session"`
+! `globalSetup` `globalTeardown`
+
+! *class*
+! `@BeforeClass` `@AfterClass`
+! `@BeforeAll` `@AfterAll`
+! `scope="class"`
+! `beforeAll` `afterAll`
+
+! *each*
+! `@BeforeMethod` `@AfterMethod`
+! `@BeforeEach` `@AfterEach`
+! `scope="function"`
+! `beforeEach` `afterEach`
+!===
+
 |===
 
-== Kinds of tests == the size of SUT
+// == Спецификация и тестовый оракул
 
-_Roughly speaking_
+// * *Спецификация:* какое поведение допустимо при заданных условиях.
+// * *Оракул:* как конкретный эксперимент решает, соответствует ли результат ожиданию.
+// * Источники ожидания: рассчитанный пример, независимая реализация, свойство, предметный эксперт.
+// * Переписать алгоритм реализации в тест — значит рисковать повторением той же ошибки.
 
-* Unit tests test functions and classes
-* Component test tests components (combinations of classes)
-* Integration test tests services / APIs
-* E2e test tests application as a whole
-
-The higher the level, the bigger is the piece we’re testing
-
-== The Confusion About Testing Terminology
-
-[quote,Martin Fowler]
-____
-“Talking about different test classifications is always difficult. What I mean when I talk about unit tests can be slightly different from your understanding. With integration tests it's even worse.”
-____
-
-https://martinfowler.com/articles/practical-test-pyramid.html#TheConfusionAboutTestingTerminology
-
-== SUT & dependencies
-
-No component in software can function in isolation. Just like power supply is needed for every electronic component, every software component needs external services or _dependencies_
-
-image::qa101-diagram-7.svg[SUT and dependencies,width=600,height=230]
-
-* This picture works on every level.
-* At the “unit” level dependencies are other units. At the service level they are other services (such as Oracle Database)
-* Dependencies can be self-made or 3rd-party. Neither of which guarantees them to be bug-free.
-
-
-== Test flakiness
-
-Flaky test: test fails, but it doesn’t mean that there’s a bug in the system
-
-// Editorial note: an intermittent failure
-// can also expose a real product bug; this sentence is not a complete definition of flakiness.
-
-== The law of testing
-
-The bigger the test, the higher is the “flakiness”
-
-* When many components are involved, some of those which are not part of the SUT may fail
-* It takes more time to execute
-* Network may fail
-* Asynchronous communication is always flaky → see https://inponomarev.github.io/mocks-talk/index-en.html#/_thought_experiment_limitations_of_asynchronous_tests
-
-// Editorial note for later discussion: "always flaky" and "law" are not universal guarantees.
-
-== Обоснование пирамиды с точки зрения вероятностей
-
-Вероятность ложно-негативного результата: грубое приближение
-
-[stem]
-++++
-\Huge
-1 - (1-P)^N \simeq PN
-++++
-
-* stem:[P] - вероятность "ложного падения" одного теста (в целом малое значение)
-* stem:[N] - количество тестов
-* Чем "крупнее" (выше по пирамиде) тест, тем выше значение stem:[P].
-* Таким образом, чтобы держать под контролем общую вероятность падения, мы можем позволить себе тем меньшее число тестов, чем тесты "крупнее"
-
-== Thus the pyramid: the higher the level, the less is the number of tests!
-
-// Attribution: Alister Scott / WatirMelon.
-// Reference: https://alisterscott.github.io/TestingPyramids.html
-image::qa101-19.jpg[Testing pyramid,width=800]
-
-In no way this should be considered as an exhaustive list of “levels”
-
-== What not to do (antipattern, poor culture)
-
-// Attribution: Alister Scott / WatirMelon.
-// Reference: https://alisterscott.github.io/TestingPyramids.html
-image::qa101-20.jpg[Software testing ice-cream cone anti-pattern,width=480]
-
-== Пирамида как серия фильтров
-
-// Attribution: Noah Sussman. Original drawing: https://x.com/noahsussman/status/836612175707930625
-// Offline copy: images/qa101-21.jpg
-:x-post-url: https://x.com/noahsussman/status/836612175707930625
-:x-post-scale: 1.3
-include::x-post.adoc[]
-
-// Author: Ivan Ponomarev. Existing slide content retained.
-
-== Типовой конвейер сборки
-
-{nbsp} +
-{nbsp}
-
-image::pipeline2.svg[{image-100-width}]
-
-== Типовой конвейер сборки
-
-«Фильтрующая способность» +
-{nbsp}
-
-image::raising2.svg[{image-80-width}]
-
-
-image::pipeline2.svg[{image-100-width}]
-
-== Типовой конвейер сборки
-
-Сложность, стоимость, +
-время работы, вероятность сбоя
-
-image::raising2.svg[{image-80-width}]
-
-image::pipeline2.svg[{image-100-width}]
-
-
-
-== Многоступенчатый фильтр
-
-{nbsp}
-
-// Attribution: Proaudio55, CC BY-SA 3.0. Source photograph: https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG ; license: https://creativecommons.org/licenses/by-sa/3.0/ ; resized.
-image::water-filtration.jpg[{image-50-width}]
-
-== Многоступенчатый фильтр
-
-Размер пропускаемого загрязнения +
-Пропускная способность
-
-image::decreasing.svg[{image-40-width}]
-
-// Attribution: Proaudio55, CC BY-SA 3.0. Source photograph: https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG ; license: https://creativecommons.org/licenses/by-sa/3.0/ ; resized.
-image::water-filtration.jpg[{image-40-width}]
-
-== Многоступенчатый фильтр
-
-Сложность, стоимость +
-{nbsp}
-
-image::raising.svg[{image-40-width}]
-
-
-// Attribution: Proaudio55, CC BY-SA 3.0. Source photograph: https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG ; license: https://creativecommons.org/licenses/by-sa/3.0/ ; resized.
-image::water-filtration.jpg[{image-40-width}]
-
-== Итоги
-
-* Проверка начинается с определения границ системы и ожидаемого поведения.
-* Вход включает состояние и среду, а не только аргументы функции.
-* Каждый тест требует подготовки, воздействия и оракула.
-* Изменение масштаба SUT меняет стоимость проверки и видимость причин отказа.
-* Несколько способов проверки дают разные свидетельства, каждое со своими ограничениями.
-
-== Вопрос перед следующей лекцией
-
-У калькулятора два 32-битных операнда: уже stem:[2^{64}] пар значений.
-
-Добавим операции, режимы, память и последовательности нажатий.
-
-*Как выбрать конечный набор тестов, если проверить всё невозможно?*
+// [.fragment]
+// Для stem:[\sqrt{4} − 2] ответ зависит и от математического результата, и от заявленных требований к точности.
