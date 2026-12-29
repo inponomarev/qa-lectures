@@ -22,8 +22,198 @@ include::_doc_general_attributes.adoc[]
 :revealjs_width: 1600
 :revealjs_height: 900
 :zsp: &#8203;
+:stem: latexmath
+:docinfo: shared
 
 :!figure-caption:
+
+== The testing pyramid
+
+== Martin Fowler’s pyramid
+
+// Reference: https://martinfowler.com/bliki/TestPyramid.html
+// Image creator/license not specified.
+image::qa101-2.png[Martin Fowler’s pyramid,width=900]
+
+https://martinfowler.com/bliki/TestPyramid.html[martinfowler.com/bliki/TestPyramid.html]
+
+== Alister Scott’s pyramid
+
+// Attribution: Alister Scott / WatirMelon.
+// Reference: https://alisterscott.github.io/TestingPyramids.html
+image::qa101-3.jpg[Alister Scott’s pyramid,width=850]
+
+https://alisterscott.github.io/TestingPyramids[alisterscott.github.io/TestingPyramids]
+
+== Hierarchy of software components (by size & complexity)
+
+[cols="1",frame=all,grid=rows]
+|===
+|Applications
+|Services
+|Components
+|Functions and classes
+|===
+
+== Kinds of tests == the size of SUT
+
+_Roughly speaking_
+
+* Unit tests test functions and classes
+* Component test tests components (combinations of classes)
+* Integration test tests services / APIs
+* E2e test tests application as a whole
+
+The higher the level, the bigger is the piece we’re testing
+
+== The Confusion About Testing Terminology
+
+[quote,Martin Fowler]
+____
+“Talking about different test classifications is always difficult. What I mean when I talk about unit tests can be slightly different from your understanding. With integration tests it's even worse.”
+____
+
+https://martinfowler.com/articles/practical-test-pyramid.html#TheConfusionAboutTestingTerminology[martinfowler.com/articles/practical-test-pyramid.html]
+
+== SUT & dependencies
+
+No component in software can function in isolation. Just like power supply is needed for every electronic component, every software component needs external services or _dependencies_
+
+image::qa101-diagram-7.svg[SUT and dependencies,width=600,height=230]
+
+* This picture works on every level.
+* At the “unit” level dependencies are other units. At the service level they are other services (such as Oracle Database)
+* Dependencies can be self-made or 3rd-party. Neither of which guarantees them to be bug-free.
+
+
+== Test flakiness
+
+Flaky test: test fails, but it doesn’t mean that there’s a bug in the system
+
+// Editorial note: an intermittent failure
+// can also expose a real product bug; this sentence is not a complete definition of flakiness.
+
+== The law of testing
+
+The bigger the test, the higher is the “flakiness”
+
+* When many components are involved, some of those which are not part of the SUT may fail
+* It takes more time to execute
+* Network may fail
+* Asynchronous communication is always flaky → see https://inponomarev.github.io/mocks-talk/index-en#/_thought_experiment_limitations_of_asynchronous_tests[inponomarev.github.io/mocks-talk/index-en#/_thought_experiment_limitations_of_asynchronous_tests]
+
+// Editorial note for later discussion: "always flaky" and "law" are not universal guarantees.
+
+== Обоснование пирамиды с точки зрения вероятностей
+
+Вероятность ложноположительного результата: грубое приближение
+
+[stem]
+++++
+\Huge
+1 - (1-P)^N \simeq PN
+++++
+
+* stem:[P] -- вероятность «ложного падения» одного теста (в целом малое значение)
+* stem:[N] -- количество тестов
+* Чем «крупнее» (выше по пирамиде) тест, тем выше значение stem:[P].
+* Таким образом, чтобы держать под контролем общую вероятность падения, мы можем позволить себе тем меньшее число тестов, чем тесты «крупнее»
+
+== Thus the pyramid: the higher the level, the less is the number of tests!
+
+// Attribution: Alister Scott / WatirMelon.
+// Reference: https://alisterscott.github.io/TestingPyramids.html
+image::qa101-19.jpg[Testing pyramid,width=800]
+
+In no way this should be considered as an exhaustive list of “levels”
+
+== What not to do (antipattern, poor culture)
+
+// Attribution: Alister Scott / WatirMelon.
+// Reference: https://alisterscott.github.io/TestingPyramids.html
+image::qa101-20.jpg[Software testing ice-cream cone anti-pattern,width=480]
+
+== Пирамида как серия фильтров
+
+// Attribution: Noah Sussman. Original drawing: https://x.com/noahsussman/status/836612175707930625
+// Offline copy: images/qa101-21.jpg
+:x-post-url: https://x.com/noahsussman/status/836612175707930625
+:x-post-scale: 1.3
+include::x-post.adoc[]
+
+// Author: Ivan Ponomarev. Existing slide content retained.
+
+== Типовой конвейер сборки
+
+{nbsp} +
+{nbsp}
+
+image::pipeline2.svg[{image-100-width}]
+
+== Типовой конвейер сборки
+
+«Фильтрующая способность» +
+{nbsp}
+
+image::raising2.svg[{image-80-width}]
+
+
+image::pipeline2.svg[{image-100-width}]
+
+== Типовой конвейер сборки
+
+Сложность, стоимость, +
+время работы, вероятность сбоя
+
+image::raising2.svg[{image-80-width}]
+
+image::pipeline2.svg[{image-100-width}]
+
+
+
+== Многоступенчатый фильтр
+
+{nbsp}
+
+// Attribution: Proaudio55, CC BY-SA 3.0. Source photograph: https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG ; license: https://creativecommons.org/licenses/by-sa/3.0/ ; resized.
+image::water-filtration.jpg[{image-50-width}]
+
+== Многоступенчатый фильтр
+
+Размер пропускаемого загрязнения +
+Пропускная способность
+
+image::decreasing.svg[{image-40-width}]
+
+// Attribution: Proaudio55, CC BY-SA 3.0. Source photograph: https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG ; license: https://creativecommons.org/licenses/by-sa/3.0/ ; resized.
+image::water-filtration.jpg[{image-40-width}]
+
+== Многоступенчатый фильтр
+
+Сложность, стоимость +
+{nbsp}
+
+image::raising.svg[{image-40-width}]
+
+
+// Attribution: Proaudio55, CC BY-SA 3.0. Source photograph: https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG ; license: https://creativecommons.org/licenses/by-sa/3.0/ ; resized.
+image::water-filtration.jpg[{image-40-width}]
+
+== Итоги
+
+* Проверка начинается с определения границ системы и ожидаемого поведения.
+* Вход включает состояние и среду, а не только аргументы функции.
+* Каждый тест требует подготовки, воздействия и оракула.
+* Изменение масштаба SUT меняет стоимость проверки и видимость причин отказа.
+* Несколько способов проверки дают разные свидетельства, каждое со своими ограничениями.
+
+== Вопрос перед следующей лекцией
+
+У калькулятора два 32-битных операнда: уже stem:[2^{64}] пар значений.
+
+Добавим операции, режимы, память и последовательности нажатий.
+
+*Как выбрать конечный набор тестов, если проверить всё невозможно?*
 
 == Пространство входов, конфигураций, состояний и последовательностей
 

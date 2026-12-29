@@ -1,4 +1,4 @@
-= Software Testing. Лекция 1: Что значит «протестировать систему»: границы, состояние и устройство теста
+= Software Testing. Лекция 1: Что значит «протестировать систему»?+++<br/>+++Границы, состояние и устройство теста
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css
@@ -36,6 +36,26 @@ include::_doc_general_attributes.adoc[]
 :x-post-url: https://x.com/brenankeller/status/1068615953989087232
 include::x-post.adoc[]
 
+== Предисловие
+
+* Мы живём в момент, переломный для IT-индустрии. Модели построения бизнесов, процессов, карьер в IT, служившие последние четверть века, меняются.
+* Роль «программиста в узком смысле» -- человека, отвечающего за код, но не за спецификацию -- можно сказать, исчезла.
+* Дефекты никуда не делись. Вполне вероятно, что их стало только больше.
+* Мы все становимся QA-инженерами.
+
+== Какие навыки нужны QA-инженеру?
+
+* Уметь пользоваться JUnit, jest, Selenium, Playwright, Cypress, JMeter, TestNG, pytest, NUnit, xUnit.net, Mocha, Jasmine, Vitest, Cucumber, Spock, Robot Framework, Selenide, WebdriverIO, Puppeteer, Appium, REST Assured, Postman, Karate, Gatling, k6, Locust, Mockito, WireMock, Testcontainers, Allure…
+
+== Какие навыки нужны QA-инженеру?
+
+* [.line-through]#Уметь пользоваться JUnit, jest, Selenium, Playwright, Cypress, JMeter, TestNG, pytest, NUnit, xUnit.net, Mocha, Jasmine, Vitest, Cucumber, Spock, Robot Framework, Selenide, WebdriverIO, Puppeteer, Appium, REST Assured, Postman, Karate, Gatling, k6, Locust, Mockito, WireMock, Testcontainers, Allure…#
+* Использовать системный, холистический подход
+* Владеть статистикой, комбинаторикой, математической логикой и другими математическими методами
+* Иметь широкий инженерный кругозор: как вещи работают, ломаются, и что было уже придумано для отладки
+
+== Глава 1.1. Исторические примеры и цена ошибки программного обеспечения
+
 == История термина «баг»
 
 // Source: https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg
@@ -47,45 +67,14 @@ include::x-post.adoc[]
 |===
 |image::first-bug.jpg[Журнал Harvard Mark II с мотыльком,width=650]
 |
-* *1870-е:* инженеры уже называют технические дефекты bugs; термин встречается у Эдисона.
-* *1947:* команда Harvard Mark II вклеивает найденного в реле мотылька в журнал.
-* «First actual case of bug being found» — шутка на основе уже существовавшего термина. Грейс Хоппер помогла популяризировать историю.
+* *1870-е:* термин *bug* встречается у Эдисона применительно к проблемам систем телеграфной связи.
+* 1892 Standard Electrical Dictionary defined a bug as “a fault or trouble in the connections or working of electric apparatus”.
+* *1947:* команда Harvard Mark II вклеивает найденного в реле мотылька в журнал: «First actual case of bug being found» — шутка на основе уже существовавшего термина.
 |===
+https://americanhistory.si.edu/collections/object/nmah_334663[americanhistory.si.edu/collections/object/nmah_334663], +
+https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug[spectrum.ieee.org/did-you-know-edison-coined-the-term-bug]
 
-== System Under Test (SUT): границы проверяемой системы
-
-// TODO
-// Source: https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_2.jpg
-// Original: https://upload.wikimedia.org/wikipedia/commons/1/19/Mars_Climate_Orbiter_2.jpg
-// Attribution: NASA/JPL/Corby Waste. License: public domain (NASA), per Commons. Unchanged.
-// Facts: https://science.nasa.gov/mission/mars-climate-orbiter/
-// Units: https://discovery.larc.nasa.gov/discovery/PDF_FILES/mars_climate_orbiter_phaseII.pdf
-[cols="45a,55a",frame=none,grid=none]
-|===
-|image::mars-orbiter.jpg[Mars Climate Orbiter — изображение художника,width=610]
-|
-* Аппарат потерян 23 сентября 1999 года при прибытии к Марсу.
-* Наземная программа передавала импульс в *lbf·s*, навигационная программа ожидала *N·s*.
-* Числа выглядели корректно. Физический смысл различался примерно в *4,45 раза*.
-* Ошибка на границе компонентов изменила расчёт траектории.
-|===
-
-== Цена ошибки: больше стоимости аппарата
-
-// Budget source: NASA Mars Surveyor '98 launch press kit, Quick Facts:
-// https://mars.nasa.gov/internal_resources/818/
-// $235.9M = development + operations for BOTH orbiter and lander, excludes launch and Deep Space 2.
-// Не приписывать общий бюджет двух аппаратов одному Mars Climate Orbiter.
-* NASA указывало *$235,9 млн* на разработку и эксплуатацию *двух аппаратов* программы: orbiter и lander, без запусков и Deep Space 2.
-* Потеря аппарата означает потерю запланированных наблюдений и многолетней работы команды.
-* Научную возможность нельзя восстановить нажатием «повторить».
-
-[.fragment]
-Вопрос: что означает «стоимость бага», если эксперимент может оказаться единственным таким проектом в карьере исследователя?
-
-// Последняя фраза — вопрос аудитории, а не документированная биография конкретного участника миссии.
-
-== Therac-25
+== 1980-е: Therac-25
 
 // Source: https://commons.wikimedia.org/wiki/File:Therac_25.png
 // Original: https://upload.wikimedia.org/wikipedia/commons/5/5c/Therac_25.png
@@ -98,13 +87,14 @@ include::x-post.adoc[]
 |===
 |image::therac25.png[Therac-25,width=370]
 |
-* Медицинский ускоритель для лучевой терапии.
+* Therac-25 -- медицинский ускоритель для лучевой терапии, выпущенный в 1982 году. В отличие от предшественника Therac-20, системы безопасности в большей степени контролировались компьютером.
+* Управляющее ПО было написано одним человеком на ассемблере PDP-11.
+* Шесть машин в Канаде и пять в США.
 * В 1985–1987 годах — шесть известных аварий с тяжёлым переоблучением, смертями и серьёзными травмами.
-* Управляющее ПО написано на *ассемблере PDP-11*.
-* Рассмотрим *один* механизм аварии: пропуск проверки оборудования после переполнения переменной.
+
 |===
 
-== Демо: разбор ошибки Therac-25
+== В чём ошибка?
 
 // Источник механизма и исправления: Leveson & Turner, раздел Yakima software problem.
 // https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html
@@ -112,7 +102,7 @@ include::x-post.adoc[]
 [source,text]
 ----
 Задача подготовки, при каждом проходе:
-    Class3 = (Class3 + 1) mod 256
+    Class3 = (Class3 + 1) mod 256 //Class3 -- 8-битная переменная
 
 Задача контроля оборудования:
     if Class3 != 0:
@@ -131,13 +121,14 @@ include::x-post.adoc[]
 
 * Процедура подготовки выполняется многократно.
 * При `Class3 == 0` проверка положения оборудования пропускается.
-* Действие оператора совпадает с этим состоянием; неисправность не регистрируется.
 * Система может продолжить работу в опасной конфигурации.
 
 [.fragment]
-*Раз в 256 инкрементов возникает ноль. Это не означает аварию при каждом 256-м сеансе.*
+Раз в 256 инкрементов возникает ноль. +
+Это не означает аварию при каждом 256-м сеансе. +
+Обнаружить дефект простым воспроизведением действий очень сложно.
 
-== Какое свойство должно выполняться?
+== Как исправить код?
 
 [source,text]
 ----
@@ -145,19 +136,17 @@ include::x-post.adoc[]
     Class3 = 1       // повторная установка сохраняет ненулевое значение
 ----
 
-* Локальное свойство: повторная установка флага оставляет его установленным.
-* Системное свойство: излучение не разрешается при небезопасной конфигурации.
-* Исправление одной операции ещё не является обоснованием безопасности всей системы.
-
-// В расследовании описано исправление: фиксированное ненулевое значение вместо инкремента.
-// Свойства на этом слайде — учебное обобщение, не цитата из спецификации Therac-25.
+* В расследовании описано исправление: фиксированное ненулевое значение вместо инкремента.
+* В целом, для медицинского прибора обязательно аппаратное дублирование системы безопасности независимым датчиком.
 
 == Therac-25: промежуточные выводы
 
 * Редкое сочетание условий может иметь катастрофические последствия.
-* Повторение обычных сценариев не гарантирует проверки опасного состояния.
-* Что помогло бы? Проверка инвариантов, анализ взаимодействий, независимые аппаратные блокировки.
-* Безопасность требует нескольких защит; ни один отдельный метод не даёт универсальной гарантии.
+* «Прогон тестов», даже многократный, не гарантирует корректности во всех ситуациях.
+* Что помогло бы? (Вопрос для аудитории)
+
+[.fragment]
+* Безопасность требует нескольких слоёв защит; ни один отдельный метод не даёт универсальной гарантии.
 
 // Не утверждаем, что один дополнительный тест или TLA+ непременно предотвратил бы все аварии.
 
@@ -167,7 +156,338 @@ include::x-post.adoc[]
 * Повтор тех же видимых действий не всегда воспроизводит те же условия.
 * *Гейзенбаг* — дефект, проявление которого исчезает или меняется при попытке его исследовать, например при добавлении логирования или отладчика.
 
-== Приложение «Калькулятор»
+[.fragment]
+image::heisenbug.png[{image-40-width}]
+
+== 1990-е: Mars Climate Orbiter
+
+// Source: https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_2.jpg
+// Original: https://upload.wikimedia.org/wikipedia/commons/1/19/Mars_Climate_Orbiter_2.jpg
+// Attribution: NASA/JPL/Corby Waste. License: public domain (NASA), per Commons. Unchanged.
+// Facts: https://science.nasa.gov/mission/mars-climate-orbiter/
+// Units: https://discovery.larc.nasa.gov/discovery/PDF_FILES/mars_climate_orbiter_phaseII.pdf
+[cols="45a,55a",frame=none,grid=none]
+|===
+|image::mars-orbiter.jpg[Mars Climate Orbiter — изображение художника,width=610]
+|
+* Запущен 11 декабря 1998 года для изучения марсианской атмосферы и климата.
+* Потерян 23 сентября 1999 года при прибытии к Марсу.
+* Наземная программа передавала импульс в *lbf·s* (фунт-сила·сек), навигационная программа ожидала *N·s* (ньютон·сек).
+* Физический смысл различался примерно в *4,45 раза*.
+* Ошибка на границе компонентов изменила расчёт траектории.
+|===
+
+== Цена ошибки: больше стоимости аппарата
+
+// Budget source: NASA Mars Surveyor '98 launch press kit, Quick Facts:
+// https://mars.nasa.gov/internal_resources/818/
+// $235.9M = development + operations for BOTH orbiter and lander, excludes launch and Deep Space 2.
+// Не приписывать общий бюджет двух аппаратов одному Mars Climate Orbiter.
+* NASA указывало *$235,9 млн* на разработку и эксплуатацию двух аппаратов программы: orbiter и lander, без запусков и Deep Space 2.
+* Потеря аппарата означает потерю запланированных наблюдений и многолетней работы команды.
+* Для учёного, работающего над подобной программой, шанс на запуск и проведение миссии зачастую представляется один раз за карьеру.
+
+
+== 2000-е: Spirit & Opportunity Mars rovers FLASH anomaly
+
+
+// https://www.cs.princeton.edu/courses/archive/fall11/cos109/mars.rover.pdf
+// https://llis.nasa.gov/lesson/1483
+// Source: https://commons.wikimedia.org/wiki/File:NASA_Mars_Rover.jpg
+// Original: https://upload.wikimedia.org/wikipedia/commons/d/d8/NASA_Mars_Rover.jpg
+// Attribution: NASA/JPL/Cornell University, Maas Digital LLC (PIA04413). License: public domain (NASA), per Commons. Unchanged.
+// Artist's concept of a Mars Exploration Rover; Spirit and Opportunity are identical.
+[cols="45a,55a",frame=none,grid=none]
+|===
+|image::spirit-rover.jpg[Марсоход Spirit — изображение художника,width=610]
+|
+* Марсоход Spirit, 21 января 2004 года, на 18-й марсианский день миссии (Sol 18).
+* После успешной посадки и начала работы внезапно перестал передавать штатную телеметрию.
+* Как показало исследование, аппарат перешёл в бесконечный цикл перезагрузки.
+|===
+
+== 2000-е: Spirit & Opportunity Mars rovers FLASH anomaly
+
+// Source: https://commons.wikimedia.org/wiki/File:MER-2_On_Lander_Prelaunch_PIA04849.jpg
+// Original: https://upload.wikimedia.org/wikipedia/commons/3/39/MER-2_On_Lander_Prelaunch_PIA04849.jpg
+// Attribution: NASA/JPL/KSC (PIA04849). License: public domain (NASA), per Commons. Unchanged.
+// MER-2 (Spirit) reopened before launch to remove a circuit board; unrelated to the FLASH anomaly.
+[cols="45a,55a",frame=none,grid=none]
+|===
+|image::spirit-prelaunch.jpg[Spirit перед запуском,width=610]
+|
+* Каждый новый файл требовал дополнительной памяти для метаданных.
+* Удаление файла не приводило к освобождению соответствующей оперативной памяти.
+* При перезагрузке компьютера структуры данных восстанавливались в оперативной памяти по содержимому каталогов на флеш-памяти.
+* Перезагрузка, которая должна была спасти при переполнениях/утечках памяти, не помогала.
+|===
+
+== Spirit & Opportunity: итог
+
+// Source: https://commons.wikimedia.org/wiki/File:Everest_Panorama_from_Mars.jpg
+// Original: https://upload.wikimedia.org/wikipedia/commons/0/03/Everest_Panorama_from_Mars.jpg
+// Attribution: NASA/JPL-Caltech/Cornell (PIA03095). License: public domain (NASA), per Commons.
+// Downloaded as the 3840px rendition generated by Commons (original is 22348px wide).
+image::spirit-panorama.jpg[Панорама Марса с вершины Husband Hill — снимок Spirit,width=1500]
+
+* Специальный отладочный режим (Crippled Mode) позволял запускать систему без монтирования FLASH-диска.
+* FLASH-диск отформатирован, ПО обновлено
+* Сигнал до Марса проходит за 11 мин, каждая итерация занимает минимум 22 минуты
+* По словам разработчиков, без Crippled Mode миссия была бы потеряна. В итоге оба марсохода многократно перевыполнили изначальный план продолжительности миссий.
+
+== Можно ли было обнаружить ошибку заранее?
+* Постепенное уменьшение оперативной памяти фиксировалось, но
+** это не было в приоритете (автоперезагрузка спасёт?)
+** многодневная репетиция работы ровера была невозможна в рамках графика разработки программы
+
+== Калифорния, 2010-е: условно-досрочное освобождение из тюрем
+
+// https://www.oig.ca.gov/wp-content/uploads/2019/05/Special-Report-California-Department-of-Corrections-and-Rehabilitations-Implementation-of-the-Non-Revocable-Parole-Program.pdf
+// https://www.latimes.com/archives/la-xpm-2011-may-26-la-me-prisons-20110526-story.html
+
+[plantuml, cdcr-doj, svg]
+----
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontSize 30
+participant "Пенитенциарное ведомство (CDCR)" as CDCR
+participant "Министерство юстиции штата (DOJ)" as DOJ
+CDCR -> DOJ : еженедельно: список заключённых и условно освобождённых
+DOJ --> CDCR : сведения об арестах и судимостях из системы ACHS
+@enduml
+----
+
+* Система «California Static Risk Assessment» определяет риск повторного совершения преступления по шкале от 1 до 5, лица с низким риском отпускаются из переполненных тюрем
+* Внешняя система содержала сведения об арестах, но зачастую не содержала сведений о результатах судебного разбирательства.
+* Отсутствие данных интерпретировалось как отсутствие судимости
+* Итог: 450 лиц с высоким риском насильственных преступлений были ошибочно выпущены по УДО.
+
+== 2010-е годы, Великобритания: Horizon scandal
+
+// Source: https://commons.wikimedia.org/wiki/File:Dailly_Post_Office_-_geograph.org.uk_-_683536.jpg
+// Original: https://upload.wikimedia.org/wikipedia/commons/5/51/Dailly_Post_Office_-_geograph.org.uk_-_683536.jpg
+// Attribution: Mary and Angus Hogg, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/ . Unchanged.
+// Illustrative: Dailly (South Ayrshire), NOT the Dalmellington branch described on the slide.
+[cols="30a,70a",frame=none,grid=none]
+|===
+|image::post-office.jpg[Сельское почтовое отделение в Шотландии,width=398]
+|
+* В 2015 году сотрудница почтового отделения в Далмеллингтоне (Шотландия) переводила наличные между основным и выездным отделениями
+* Каждая сумка с наличными имела уникальный штрихкод. Она отсканировала сумку, содержащую £8{nbsp}000.
+* В результате по системе Horizon выездное отделение «получило» £32{nbsp}000 (зафиксирована «недостача» в £24{nbsp}000). Причина: нарушение идемпотентности в случае отмены операции по тайм-ауту
+* 112 подобных случаев в 88 отделениях за пять лет. Были и другие баги.
+* Post Office подавала в суд на руководителей почтовых отделений.
+|===
+
+== Результат
+
+* Более 900 человек подверглись несправедливому уголовному преследованию.
+* Банкротства, потеря жилья, потеря накоплений для обеспечения старости.
+* *13 самоубийств*, потенциально связанных со скандалом.
+* Более 1 миллиарда фунтов компенсаций выплачено пострадавшим по результатам расследований.
+
+
+//https://news.stv.tv/scotland/horizon-scandal-inquiry-finds-at-least-13-postmasters-may-have-taken-their-own-lives?utm_source=chatgpt.com
+// https://www.postofficehorizoninquiry.org.uk/sites/default/files/2025-07/Post%20Office%20Horizon%20IT%20Inquiry%20Final%20Report%20Volume%201_0.pdf?utm_source=chatgpt.com#page=20
+
+
+//https://www.judiciary.uk/wp-content/uploads/2019/12/bates-v-post-office-judgment.pdf
+//https://www.postofficehorizoninquiry.org.uk/sites/default/files/2025-07/POL00030528.pdf
+//
+== Промежуточные выводы
+* Баги существуют с 1870-х годов
+* Баг может
+** Выпустить в человека смертельную дозу радиации
+** Выпустить опасного бандита из тюрьмы
+** Сломать человеку жизнь и довести до самоубийства
+* Ни высокие бюджеты, ни бюрократия, ни размер организации не гарантируют от багов.
+* Количество sloppy-софта, полного багов, растёт как снежный ком.
+
+== Глава 1.2. Парадокс корректора
+
+== Независимость распределений обнаруженных и пропущенных опечаток
+
+Пусть:
+
+* stem:[N] -- общее количество опечаток в книге, stem:[N\sim\operatorname{Pois}(\lambda)];
+* stem:[p] -- вероятность обнаружения каждой опечатки корректором;
+* stem:[q=1-p] -- вероятность пропустить опечатку;
+* stem:[X] -- количество обнаруженных опечаток;
+* stem:[Y] -- количество пропущенных опечаток.
+
+При этом stem:[N=X+Y].
+
+== Количество найденных ничего не говорит об оставшихся
+
+Вероятность того, что корректор обнаружил ровно stem:[k] опечаток и пропустил ровно stem:[m] (в силу свойств распределения Пуассона):
+
+[stem]
+++++
+\Large
+P(X=k,Y=m)=
+\underbrace{\frac{(\lambda p)^k}{k!}e^{-\lambda p}}_{\operatorname{Pois}(\lambda p)}
+\cdot
+\underbrace{\frac{(\lambda q)^m}{m!}e^{-\lambda q}}_{\operatorname{Pois}(\lambda q)}
+++++
+
+stem:[X\perp\!\!\!\perp Y] -- знание количества найденных опечаток вообще никак не меняет распределение количества оставшихся. Действуют два противоположных эффекта:
+
+* Чем больше опечаток мы нашли, тем меньше их осталось при фиксированном общем количестве.
+* Чем больше опечаток мы нашли, тем больше их, вероятно, было изначально.
+
+== Пример
+
+[stem]
+++++
+\Large
+\begin{aligned}
+\mathbb E[N\mid X=k]
+&=\mathbb E[X+Y\mid X=k]\\
+&=k+\lambda(1-p)
+\end{aligned}
+++++
+
+Пусть stem:[\lambda=100,\ p=0{,}95].
+
+[cols="^1,^2,^2"]
+|===
+|*Найдено* stem:[X]
+|*Ожидаемое исходное количество* stem:[\mathbb E[N\mid X\]]
+|*Ожидаемое оставшееся количество* stem:[\mathbb E[Y\mid X\]]
+
+|0 |5 |5
+|50 |55 |5
+|95 |100 |5
+|100 |105 |5
+|150 |155 |5
+|===
+
+== Задача о двух корректорах
+
+Два корректора независимо вычитывают одну и ту же рукопись.
+
+* Первый обнаружил 80 опечаток.
+* Второй обнаружил 70 опечаток.
+* 56 опечаток обнаружили оба.
+
+Сколько опечаток не обнаружил ни один из них?
+
+== Задача о двух корректорах -- решение
+
+[stem]
+++++
+\Large
+N_A=80\approx Np_A,\qquad N_B=70\approx Np_B,\qquad N_{A\cap B}= 56 \approx Np_Ap_B
+++++
+
+[stem]
+++++
+\Large
+N=\frac{Np_ANp_B}{Np_Ap_B}\approx\frac{N_AN_B}{N_{A\cap B}}=\frac{80\cdot70}{56}=100
+++++
+
+Всего обнаружено:
+
+[stem]
+++++
+\Large
+80+70-56=94
+++++
+
+Следовательно, оценочное количество оставшихся опечаток:
+
+[stem]
+++++
+\Large
+\boxed{100-94=6}
+++++
+
+== Что это значит с точки зрения QA?
+
+* Никакое количество найденных багов не означает, что больше багов не осталось.
+* Высокое совпадение результатов независимых команд тестирования -- хороший сигнал, но на практике разные тестировщики находят разное.
+* «Ненайденные баги есть всегда»
+
+== Dijkstra's principle
+
+// Source: https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg
+// Original: https://upload.wikimedia.org/wikipedia/commons/d/d9/Edsger_Wybe_Dijkstra.jpg
+// Attribution: Hamilton Richards, 2002, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/ . Unchanged.
+// Quote: "Notes on Structured Programming" (EWD249), 1970, section 3, corollary at the end.
+// https://www.cs.utexas.edu/~EWD/ewd02xx/EWD249.PDF
+[cols="35a,65a",frame=none,grid=none]
+|===
+|image::dijkstra.jpg[Эдсгер Дейкстра,width=460]
+|
+[quote]
+____
+Program testing can be used to show the presence of bugs, but never to show their absence!
+____
+
+Edsger W. Dijkstra, +
+Notes on Structured Programming, 1970
+|===
+
+== Глава 1.3. Не все баги одинаково вредны: триаж дефектов
+
+== Два измерения вредности дефекта
+
+[cols="60a,40a",frame=none,grid=none]
+|===
+|
+[gnuplot,bugs-quadrants,format=svg,width=880,height=620]
+----
+include::gnuplot/bugs-quadrants.gp[]
+----
+|
+* *Severity*: каков ущерб, если баг проявится?
+** Может оцениваться в условной шкале (например, «размер футболки» L, M, S, XL, XS) или в деньгах
+* *Probability*: как часто он проявляется?
+** Может оцениваться в условной шкале или в процентах
+|===
+
+== Математическое ожидание ущерба
+
+[cols="60a,40a",frame=none,grid=none]
+|===
+|
+
+[stem]
+++++
+\Large
+\mathbb E[\text{damage}] = \text{severity}\times\text{probability}
+++++
+
+[gnuplot,bugs-expected-damage,format=svg,width=880,height=620]
+----
+include::gnuplot/bugs-expected-damage.gp[]
+----
+
+|
+* На одной линии ожидаемый ущерб одинаков.
+* Чем дальше линия от начала координат, тем важнее баг.
+* Не всякий ущерб можно свести к универсальной мере (деньгам).
+|===
+
+== Множество Парето
+
+[cols="60a,40a",frame=none,grid=none]
+|===
+|
+[gnuplot,bugs-pareto,format=svg,width=880,height=620]
+----
+include::gnuplot/bugs-pareto.gp[]
+----
+|
+* Для каждого серого бага найдётся другой: и опаснее, и вероятнее.
+* Оранжевые -- множество Парето.
+* Баг с максимальным ожидаемым ущербом всегда принадлежит этому множеству.
+|===
+
+== Глава 1.4. Определяем границы SUT
+
+== Пример попроще: приложение «Калькулятор»
 
 // Source: https://commons.wikimedia.org/wiki/File:Windows_11_Calculator_in_light_mode.png
 // Original: https://upload.wikimedia.org/wikipedia/commons/0/01/Windows_11_Calculator_in_light_mode.png
@@ -178,11 +498,10 @@ include::x-post.adoc[]
 |image::windows11-calculator.png[Калькулятор Windows 11,width=322]
 |
 * Задача: *протестировать*.
-* Вопрос: *как?*
-* Что означает «работает правильно»?
-
-[.fragment]
-Начнём с предложений аудитории. Что именно доказывает каждый предложенный тест?
+* Что у нас есть:
+** доступ к исходному коду
+** возможность запускать приложение, автоматизировать нажатия на клавиши и считывать показания экрана.
+* Вопрос к аудитории: какие проверки напишете? Что именно они будут проверять?
 |===
 
 == Баг ли это?
@@ -194,161 +513,151 @@ include::x-post.adoc[]
 // Downloaded unchanged. No claim of CC or public-domain licensing.
 image::calculator-bug.jpg[Скриншот исторической ошибки Windows Calculator,width=850]
 
-* Исторический пример: `√4 − 2` давало очень маленькое ненулевое число.
-* Softpedia сообщила об исправлении в тестовой сборке Windows 10 в апреле 2018 года.
+* Исторический пример: stem:[\sqrt{4} − 2] давало очень маленькое ненулевое число.
+* Баг существовал 10 лет, был исправлен в Windows 10 в апреле 2018 года (см.{nbsp}https://news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml[news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml]).
 
 == Откуда берётся маленький остаток?
 
 // Primary source: Raymond Chen, The Windows Calculator no longer generates tiny errors...
 // https://devblogs.microsoft.com/oldnewthing/20180704-00/?p=99165/
 // Background: https://devblogs.microsoft.com/oldnewthing/20160628-00/?p=93765
-* Приближённое вычисление корня может дать `2 + ε`.
-* Вычитание точного `2` оставляет `ε`.
+* Итеративное численное вычисление квадратного корня может дать stem:[2 + \varepsilon], где stem:[\varepsilon]{nbsp}-- ничтожно малый и практически пренебрежимый артефакт вычислений.
+* Вычитание точного `2` оставляет stem:[\varepsilon].
 * Вычитание близких приближённых величин может уничтожить значащие цифры и выявить накопленную погрешность: *catastrophic cancellation*.
-* Для точного результата `0` относительная ошибка не определена; обсуждаем абсолютный остаток.
 
 // В этом историческом случае использовалась библиотека арифметики повышенной точности.
 // Это НЕ демонстрация того, что IEEE 754 sqrt(4.0) обязан дать неточный результат.
 
-== Какую арифметику обещает калькулятор?
+== Что обещает нам приложение «Калькулятор»?
 
-* Интерфейс к определённой численной модели, включая её погрешности?
-* Пользовательский инструмент, который дополнительно распознаёт точные частные случаи?
-* Какие требования зададим к точности и отображению результата?
-* Можно ли просто заменять маленькие числа нулём? Что тогда станет с вычислением `10⁻³⁰`?
-
-[.fragment]
-В 2018 году Microsoft сообщила о точном вычислении ряда корней и степеней с целым результатом. Это осознанное решение о поведении продукта.
+* Интерфейс к определённой вычислительной библиотеке / оборудованию, включая заложенные в них ограничения/погрешности?
+* Пользовательский инструмент, который дополнительно улучшает опыт: например, «целочисленные значения квадратных корней должны оставаться целочисленными на экране при любых арифметических операциях с целыми числами»?
+** В 2018 году Microsoft сообщила о точном вычислении ряда корней и степеней с целым результатом -- это осознанное решение о поведении продукта.
+* NB: оказывается, чтения экрана недостаточно для того, чтобы понять _полное внутреннее состояние_ калькулятора.
 
 == System Under Test (SUT): границы проверяемой системы
 
-* Вычислительная функция: проверяем аргументы и возвращаемое значение.
-* Движок калькулятора: добавляются память, режим, незавершённая операция.
-* Приложение: кнопки, ввод с клавиатуры, форматирование, история.
+* Вычислительная функция: возвращаемое значение при заданных аргументах.
+* Движок калькулятора: память, режим, незавершённая операция.
+* Приложение: кнопки, ввод с клавиатуры, форматирование...
 * Установка целиком: ОС, локаль, доступность, устройства ввода.
 
 [.fragment]
-Один продукт — несколько разумных границ SUT. Каждый тест отвечает на свой вопрос.
-
-== Flashback: Mars Climate Orbiter
-
-[quote]
-«В наших границах всё работало!»
-
-* Один компонент выдаёт числовой импульс.
-* Другой компонент принимает числовой импульс.
-* На границе теряются *единицы измерения*.
-
-[.fragment]
-Корректность компонентов при разных предположениях не даёт корректности их композиции.
-
-// Ироническая реплика — НЕ историческая цитата и НЕ утверждение, что MCO был хорошо протестирован.
-// В расследовании как раз отмечены недостатки проверки сквозного взаимодействия.
-// https://discovery.larc.nasa.gov/discovery/PDF_FILES/mars_climate_orbiter_phaseII.pdf
+Один продукт — несколько разумных границ SUT.
 
 == Зависимости и принятые предположения
 
-* Что мы считаем корректным: математическую библиотеку, runtime, ОС, процессор?
-* Какие условия среды фиксируем: версию, локаль, часовой пояс, доступность сети?
-* Что включаем в проверку, а что принимаем как предположение?
-* Может ли изменение зависимости нарушить наше заключение?
+* Что мы считаем корректным: математическую библиотеку, операционную систему, процессор?
+* «Доверяем зависимости» означает «не проверяем её заново в этом эксперименте».
+* Доверие зависимости -- это не утверждение о её безошибочности, а определение границы SUT.
+* Для нужд тестирования зависимость может быть заменена -- на тестовую имитацию (мок) или альтернативную реализацию.
+* На практике зависимости подводят.
+
+== Граф зависимостей
+
+[graphviz,dag,format=svg,width=1300]
+----
+include::diagrams/dag.dot[]
+----
+
+Диаграмма работает на разных уровнях: компоненты, библиотеки, сервисы...
+
+== Вспомним Mars Climate Orbiter
+
+* Компонент A выдаёт значение импульса.
+* Компонент B принимает значение импульса.
+* Единицы измерения -- разные.
+* *Корректность композиции корректных систем не гарантируется!*
+
+
+== Как тестировать компоненты в изоляции?
+
+Граница теста -- «срез» системы
+
+[graphviz,dag-slice,format=svg,width=1300]
+----
+include::diagrams/dag-slice.dot[]
+----
+
+== «Полный e2e»: не всегда возможен вне production
+
+[graphviz,dag-e2e,format=svg,width=1300]
+----
+include::diagrams/dag-e2e.dot[]
+----
 
 [.fragment]
-«Доверяем библиотеке» означает «не проверяем её заново в этом эксперименте». Это не утверждение о её безошибочности.
+Что такое production для аппарата, исследующего Марс?
+
+== Глава 1.5. Анатомия теста
 
 == Абстрактная модель: состояние, вход, среда, результат
 
 [graphviz]
 ----
-digraph G {
-  graph [dpi=150];
-  rankdir=LR;
- // splines=line;
-  nodesep=0.5;
-  ranksep=0.8;
-
-  node [fontsize=18];
-  edge [arrowsize=0.9];
-
-  input  [shape=plaintext, label=<<I>I</I>>];
-  output [shape=plaintext, label=<<I>O</I>>];
-
-  subgraph cluster0 {
-    label=<<I>E</I>>;
-    fontsize=18;
-    labeljust=l;
-    style="dashed,rounded";
-    margin=20;
-
-    before [
-      shape=rectangle,
-      style=rounded,
-      width=1.2,
-      height=0.6,
-      label=<<I>S</I><SUB>n</SUB>>
-    ];
- }
-    action [
-      shape=point,
-      width=0.18,
-      xlabel=<<I>F</I>>
-    ];
-
-    after [
-      shape=rectangle,
-      style=rounded,
-      width=1.2,
-      height=0.6,
-      label=<<I>S</I><SUB>n+1</SUB>>
-    ];
-
-    before -> action [style=dashed, weight=10];
-    action -> after  [style=dashed, weight=10];
-
-
-  input -> action;
-  action -> output;
-}
+include::diagrams/state-transition.dot[]
 ----
 
 [stem]
 ++++
-\Huge
+\LARGE
 (S_{n+1}, O) = F(S_n, I, E)
 ++++
-
 
 * stem:[S] -- *state*:  память калькулятора, режим, введённое число, ожидающая операция.
 * stem:[I] -- *input*: нажатие кнопки, команда API, событие.
 * stem:[E] -- *environment*: локаль, время, ответы зависимостей, порядок событий.
 * stem:[O] -- *output*: отображаемое значение, ответ, изменение внешнего состояния.
 
-Для недетерминированной системы одному условию могут соответствовать несколько допустимых переходов.
+== Абстрактная модель: детерминированность и воспроизводимость
 
-== Один экран — разные состояния
+[stem]
+++++
+\LARGE
+(S_{n+1}, O) = F(S_n, I, E)
+++++
 
-* На экране обоих калькуляторов — `0`.
-* У первого в памяти `M = 0`, у второго `M = 42`.
+* stem:[F] -- детерминированный, воспроизводимый переход (при тех же входах -- всегда тот же выход).
+* Компьютеры -- детерминированные машины, при *полностью* заданных stem:[S_n, I, E] результат один и тот же (например, результат датчика случайных чисел определяется seed-значением).
+* Если полное описание stem:[S_n, I, E] невозможно, систему приходится рассматривать как недетерминированную.
+
+== Фикстура
+
+// Definitions: http://xunitpatterns.com/test%20fixture%20-%20xUnit.html
+// https://github.com/junit-team/junit4/wiki/Test-fixtures
+*Фикстура* (_test fixture_) -- всё, что нужно подготовить и зафиксировать до запуска теста, чтобы ожидать определённый результат.
+
+[stem]
+++++
+\LARGE
+(S_{n+1}, O) = F(\underbrace{S_n, I, E}_{\text{фикстура}})
+++++
+
+* stem:[S_n] -- *исходное состояние*: в памяти, в базе данных, на жестком диске...
+* stem:[E] -- *среда*: заданы время, локаль, переменные окружения, ответы зависимостей...
+* stem:[I] -- *входные данные*: подготовлены заранее, но подаются уже во время теста.
+
+== Один вывод — разные внутренние состояния
+
+* На экране обоих калькуляторов -- 2:
+** у первого -- в результате набора двойки с клавиатуры,
+** у второго -- в результате вычисления stem:[\sqrt{4}].
+* Одинаковое действие «вычти 2» приводит к разным результатам.
+
+== Один вывод — разные внутренние состояния
+
+* На экране обоих калькуляторов — `0`:
+** у первого в памяти `M = 0`
+** у второго `M = 42`
 * Одинаковое действие `MR` приводит к разным результатам.
 
-[.fragment]
-Скриншот не описывает полное состояние. Для stateful-систем проверяем также *последовательности* действий.
+*Пользовательский вывод (экран) не описывает полное состояние системы!*
 
-== Спецификация и тестовый оракул
+== Тестируемость = управляемость + наблюдаемость
 
-* *Спецификация:* какое поведение допустимо при заданных условиях.
-* *Оракул:* как конкретный эксперимент решает, соответствует ли результат ожиданию.
-* Источники ожидания: рассчитанный пример, независимая реализация, свойство, предметный эксперт.
-* Переписать алгоритм реализации в тест — значит рисковать повторением той же ошибки.
-
-[.fragment]
-Для stem:[\sqrt{4} − 2] ответ зависит и от математического результата, и от заявленных требований к точности.
-
-== Управляемость и наблюдаемость системы
-
-[cols="1a,1a",options="header"]
+[cols="1a,1a"]
 |===
-|Управляемость |Наблюдаемость
+|*Управляемость* |*Наблюдаемость*
 |Можем установить нужную память, режим, время и ответы зависимостей.
 |Можем увидеть результат, состояние памяти, ошибку и необходимые диагностические события.
 |Можем воспроизвести нужную последовательность действий.
@@ -358,15 +667,12 @@ digraph G {
 * Наблюдение способно влиять на время и порядок событий.
 * Чем меньше видно с выбранной границы, тем осторожнее вывод о внутреннем состоянии.
 
-== Демо: как протестировать калькулятор?
+== Arrange–Act–Assert
 
-
-* Какие операции, режимы и последовательности поддерживаются?
-* Каковы диапазон чисел, точность, округление и формат вывода?
-* Что происходит при делении на ноль, переполнении и недопустимом вводе?
-* Что сохраняется между операциями, очистками и перезапусками?
-* Что именно проверяем: функцию, движок, UI или приложение в среде?
-* Как устанавливаем исходное состояние и определяем ожидаемый результат?
+[graphviz]
+----
+include::diagrams/state-transition-aaa.dot[]
+----
 
 == Arrange–Act–Assert
 
@@ -400,7 +706,7 @@ Scenario: Recall a stored number
 
 * Given–When–Then удобно сопоставить с Arrange–Act–Assert.
 * BDD включает совместное уточнение поведения через понятные примеры.
-* Одинаковая форма сценария не гарантирует ясной спецификации.
+* Заданная форма сценария не гарантирует ясной спецификации.
 
 == Почему Arrange бывает сложнее Act?
 
@@ -408,267 +714,69 @@ Scenario: Recall a stored number
 * Данные распределены между приложением, БД и внешними сервисами.
 * Часы, случайность, фоновые задачи и порядок событий влияют на результат.
 * Состояние должно быть допустимым: прямое изменение БД может обойти важные ограничения.
+* Подготовка тестовой среды может занимать часы и дни.
 
 [.fragment]
 Чтобы воспроизвести ошибку Therac-25, недостаточно задать видимые параметры лечения: важны внутреннее состояние и момент действия.
 
 == Восстановление среды
 
-* Явно создаём исходные данные и зависимости.
-* После проверки освобождаем ресурсы и устраняем побочные эффекты, в том числе при падении теста.
-* Проверяем, не зависят ли тесты от порядка запуска и общей памяти.
-* Сохраняем данные для воспроизведения: вход, seed, версии, последовательность действий.
+* Тест, прошедший после другого теста, может получить часть своего Arrange «в наследство».
+** Нужную часть состояния желательно переиспользовать
+** Ненужную часть состояния нужно переписать
+* В идеале, *тесты не должны зависеть от порядка запуска*
+** JUnit по умолчанию использует «обфусцированный, но детерминированный» порядок запуска (тесты запускаются не в порядке их объявления в классе, добавление или переименование может изменить порядок)
+** Есть также режим перетасовки тестов при каждом запуске
 
-[.fragment]
-Тест, прошедший после другого теста, мог получить часть своего Arrange «в наследство».
+== Жизненный цикл фикстур
 
-== The testing pyramid
+[gnuplot,fixtures-gantt,format=svg,width=1500,height=560]
+----
+include::gnuplot/fixtures-gantt.gp[]
+----
 
-// Source for this English block: user-provided QA101.zip / QA101/3 The Pyramid.pptx.
-// Author: Ivan Ponomarev. Text kept in English. Native diagrams transcribed to SVG.
-// Slides 10, 11, 13, 14, 15 omitted because they explicitly discuss mocks/schools.
-// Slide 21 is represented by the existing Noah Sussman X embed below.
+* Чем шире область, тем реже подготовка, но тем больше тестов делят одно состояние.
 
-== Martin Fowler’s pyramid
+== Жизненный цикл фикстур в разных фреймворках
 
-// Source: QA101/3 The Pyramid.pptx, slide 2, embedded picture (unchanged).
-// Original reference printed on slide: https://martinfowler.com/bliki/TestPyramid.html
-// Image creator/license not specified in the supplied PPTX; no new license asserted.
-image::qa101-2.png[Martin Fowler’s pyramid,width=900]
-
-https://martinfowler.com/bliki/TestPyramid.html
-
-== Alister Scott’s pyramid
-
-// Source: QA101/3 The Pyramid.pptx, slide 3, embedded picture (unchanged).
-// Attribution: Alister Scott / WatirMelon, as identified in the source graphic.
-// Reference: https://alisterscott.github.io/TestingPyramids.html
-image::qa101-3.jpg[Alister Scott’s pyramid,width=850]
-
-https://alisterscott.github.io/TestingPyramids.html
-
-== Hierarchy of software components (by size & complexity)
-
-// Source: QA101/3 The Pyramid.pptx, slide 4. Labels retained; layout converted to a table.
-[cols="1",frame=all,grid=rows]
 |===
-|Applications
-|Services
-|Components
-|Functions and classes
+a|
+
+[cols="12,22,22,22,22"]
+!===
+!
+! *TestNG* footnote:[https://testng.org/annotations[testng.org/annotations]]
+! *JUnit 6* footnote:[https://docs.junit.org/current/writing-tests/annotations[docs.junit.org/current/writing-tests/annotations]]
+! *pytest* footnote:[https://docs.pytest.org/en/stable/how-to/fixtures.html[docs.pytest.org/en/stable/how-to/fixtures.html]]
+! *Jest* footnote:[https://jestjs.io/docs/setup-teardown[jestjs.io/docs/setup-teardown]]
+
+! *suite*
+! `@BeforeSuite` `@AfterSuite`
+! `@BeforeSuite` `@AfterSuite`
+! `scope="session"`
+! `globalSetup` `globalTeardown`
+
+! *class*
+! `@BeforeClass` `@AfterClass`
+! `@BeforeAll` `@AfterAll`
+! `scope="class"`
+! `beforeAll` `afterAll`
+
+! *each*
+! `@BeforeMethod` `@AfterMethod`
+! `@BeforeEach` `@AfterEach`
+! `scope="function"`
+! `beforeEach` `afterEach`
+!===
+
 |===
 
-== Kinds of tests == the size of SUT
-
-_Roughly speaking_
-
-* Unit tests test functions and classes
-* Component test tests components (combinations of classes)
-* Integration test tests services / APIs
-* E2e test tests application as a whole
-
-The higher the level, the bigger is the piece we’re testing
-
-== The Confusion About Testing Terminology
-
-// Quotation already supplied by the user in QA101, slide 6.
-[quote,Martin Fowler]
-____
-“Talking about different test classifications is always difficult. What I mean when I talk about unit tests can be slightly different from your understanding. With integration tests it's even worse.”
-____
-
-https://martinfowler.com/articles/practical-test-pyramid.html#TheConfusionAboutTestingTerminology
-
-== SUT & dependencies
-
-No component in software can function in isolation. Just like power supply is needed for every electronic component, every software component needs external services or _dependencies_
-
-// Source: QA101/3 The Pyramid.pptx, slide 7. Attribution: Ivan Ponomarev.
-// Diagram converted from native PPTX shapes to SVG; coordinates and labels retained.
-image::qa101-diagram-7.svg[SUT and dependencies,width=600,height=230]
-
-* This picture works on every level.
-* At the “unit” level dependencies are other units. At the service level they are other services (such as Oracle Database)
-* Dependencies can be self-made or 3rd-party. Neither of which guarantees them to be bug-free.
-
-== Reality is more complex…
-
-DAG of dependencies
-
-// Source: QA101/3 The Pyramid.pptx, slide 8. Attribution: Ivan Ponomarev. Converted to SVG.
-image::qa101-diagram-8.svg[DAG of dependencies,width=1000,height=400]
-
-This picture still works on all the levels: Spring components within a Spring application…. Services in microservice architecture….
-
-== How do we test things in isolation?
-
-Spin up only the independent “slice” of the system!
-
-// Source: QA101/3 The Pyramid.pptx, slide 9. Attribution: Ivan Ponomarev. Converted to SVG.
-image::qa101-diagram-9.svg[Independent slice of the system,width=1100,height=520]
-
-== “Full e2e”: not always possible outside of production
-
-// Source: QA101/3 The Pyramid.pptx, slide 12. Attribution: Ivan Ponomarev. Converted to SVG.
-image::qa101-diagram-12.svg[Full end-to-end system,width=1100,height=540]
-
-== Test flakiness
-
-Flaky test: test fails, but it doesn’t mean that there’s a bug in the system
-
-// Original wording retained from QA101 slide 16. Editorial note: an intermittent failure
-// can also expose a real product bug; this sentence is not a complete definition of flakiness.
-
-== The law of testing
-
-The bigger the test, the higher is the “flakiness”
-
-* When many components are involved, some of those which are not part of the SUT may fail
-* It takes more time to execute
-* Network may fail
-* Asynchronous communication is always flaky → see https://inponomarev.github.io/mocks-talk/index-en.html#/_thought_experiment_limitations_of_asynchronous_tests
-
-// QA101 slide 17: title and wording intentionally preserved verbatim at the author's request.
-// Editorial note for later discussion: "always flaky" and "law" are not universal guarantees.
-
-== Обоснование пирамиды с точки зрения вероятностей
-
-Вероятность ложно-негативного результата: грубое приближение
-
-[stem]
-++++
-\Huge
-1 - (1-P)^N \simeq PN
-++++
-
-* stem:[P] - вероятность "ложного падения" одного теста (в целом малое значение)
-* stem:[N] - количество тестов
-* Чем "крупнее" (выше по пирамиде) тест, тем выше значение stem:[P].
-* Таким образом, чтобы держать под контролем общую вероятность падения, мы можем позволить себе тем меньшее число тестов, чем тесты "крупнее"
-
-== Thus the pyramid: the higher the level, the less is the number of tests!
-
-// Source: QA101/3 The Pyramid.pptx, slide 19. Embedded picture unchanged.
-// Attribution: Alister Scott / WatirMelon, as identified in the source graphic.
-// Reference: https://alisterscott.github.io/TestingPyramids.html
-image::qa101-19.jpg[Testing pyramid,width=800]
-
-In no way this should be considered as an exhaustive list of “levels”
-
-== What not to do (antipattern, poor culture)
-
-// Source: QA101/3 The Pyramid.pptx, slide 20. Embedded picture unchanged.
-// Attribution: Alister Scott / WatirMelon, as identified in the source graphic.
-// Reference: https://alisterscott.github.io/TestingPyramids.html
-image::qa101-20.jpg[Software testing ice-cream cone anti-pattern,width=480]
-
-== Пирамида как серия фильтров
-
-// Source: QA101/3 The Pyramid.pptx, slide 21, Noah Sussman's approach.
-// Attribution: Noah Sussman. Original drawing: https://x.com/noahsussman/status/836612175707930625
-// The embedded source picture is available locally as images/qa101-21.jpg for offline use.
-:x-post-url: https://x.com/noahsussman/status/836612175707930625
-:x-post-scale: 1.3
-include::x-post.adoc[]
-
-// Six slides copied from https://inponomarev.github.io/csa-hb/#/21 through #/26
-// AsciiDoc source: https://github.com/inponomarev/csa-hb/blob/master/src/main/asciidoc/csa.adoc
-// Author: Ivan Ponomarev. Existing slide content retained.
-
-[transition="fade-out, slide-in"]
-== Типовой конвейер сборки
-
-{nbsp} +
-{nbsp}
-
-// Source: https://inponomarev.github.io/csa-hb/images/pipeline2.svg
-// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
-image::pipeline2.svg[{image-100-width}]
-
-[transition="fade-out, fade-in"]
-== Типовой конвейер сборки
-
-«Фильтрующая способность» +
-{nbsp}
-
-// Source: https://inponomarev.github.io/csa-hb/images/raising2.svg
-// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
-image::raising2.svg[{image-80-width}]
-
-
-// Source: https://inponomarev.github.io/csa-hb/images/pipeline2.svg
-// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
-image::pipeline2.svg[{image-100-width}]
-
-
-[transition="fade-in, slide-out"]
-== Типовой конвейер сборки
-
-Сложность, стоимость, +
-время работы, вероятность сбоя
-
-// Source: https://inponomarev.github.io/csa-hb/images/raising2.svg
-// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
-image::raising2.svg[{image-80-width}]
-
-// Source: https://inponomarev.github.io/csa-hb/images/pipeline2.svg
-// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
-image::pipeline2.svg[{image-100-width}]
-
-
-
-[transition="fade-out, slide-in"]
-== Многоступенчатый фильтр
-
-{nbsp}
-
-// Source: https://inponomarev.github.io/csa-hb/images/water-filtration.jpg
-// Attribution: Proaudio55, CC BY-SA 3.0. Source photograph: https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG ; license: https://creativecommons.org/licenses/by-sa/3.0/ ; resized copy from csa-hb, no further changes.
-image::water-filtration.jpg[{image-50-width}]
-
-[transition="fade-out, fade-in"]
-== Многоступенчатый фильтр
-
-
-Размер пропускаемого загрязнения +
-Пропускная способность
-
-// Source: https://inponomarev.github.io/csa-hb/images/decreasing.svg
-// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
-image::decreasing.svg[{image-40-width}]
-
-// Source: https://inponomarev.github.io/csa-hb/images/water-filtration.jpg
-// Attribution: Proaudio55, CC BY-SA 3.0. Source photograph: https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG ; license: https://creativecommons.org/licenses/by-sa/3.0/ ; resized copy from csa-hb, no further changes.
-image::water-filtration.jpg[{image-40-width}]
-
-
-[transition="fade-in, slide-out"]
-== Многоступенчатый фильтр
-
-Сложность, стоимость +
-{nbsp}
-
-// Source: https://inponomarev.github.io/csa-hb/images/raising.svg
-// Attribution: Ivan Ponomarev, csa-hb repository; SVG copied unchanged.
-image::raising.svg[{image-40-width}]
-
-
-// Source: https://inponomarev.github.io/csa-hb/images/water-filtration.jpg
-// Attribution: Proaudio55, CC BY-SA 3.0. Source photograph: https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG ; license: https://creativecommons.org/licenses/by-sa/3.0/ ; resized copy from csa-hb, no further changes.
-image::water-filtration.jpg[{image-40-width}]
-
-== Итоги
-
-* Проверка начинается с определения границ системы и ожидаемого поведения.
-* Вход включает состояние и среду, а не только аргументы функции.
-* Каждый тест требует подготовки, воздействия и оракула.
-* Изменение масштаба SUT меняет стоимость проверки и видимость причин отказа.
-* Несколько способов проверки дают разные свидетельства, каждое со своими ограничениями.
-
-== Вопрос перед следующей лекцией
-
-У калькулятора два 32-битных операнда: уже stem:[2^{64}] пар значений.
-
-Добавим операции, режимы, память и последовательности нажатий.
-
-*Как выбрать конечный набор тестов, если проверить всё невозможно?*
+// == Спецификация и тестовый оракул
+
+// * *Спецификация:* какое поведение допустимо при заданных условиях.
+// * *Оракул:* как конкретный эксперимент решает, соответствует ли результат ожиданию.
+// * Источники ожидания: рассчитанный пример, независимая реализация, свойство, предметный эксперт.
+// * Переписать алгоритм реализации в тест — значит рисковать повторением той же ошибки.
+
+// [.fragment]
+// Для stem:[\sqrt{4} − 2] ответ зависит и от математического результата, и от заявленных требований к точности.

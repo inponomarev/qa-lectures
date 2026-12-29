@@ -1,0 +1,14 @@
+IMAGE CREDITS AND LICENSE NOTES
+
+water-filtration.jpg — Proaudio55, CC BY-SA 3.0. Resized.
+https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG
+https://creativecommons.org/licenses/by-sa/3.0/
+
+qa101-2.png — Referenced from Martin Fowler's Test Pyramid article; original picture creator/license not specified.
+https://martinfowler.com/bliki/TestPyramid.html
+
+qa101-3.jpg, qa101-19.jpg, qa101-20.jpg — Alister Scott / WatirMelon, as credited in the graphics. Unchanged. No open license asserted.
+https://alisterscott.github.io/TestingPyramids.html
+
+qa101-21.jpg — Noah Sussman. Optional offline illustration. No open license asserted.
+https://x.com/noahsussman/status/836612175707930625

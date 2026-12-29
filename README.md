@@ -13,4 +13,5 @@ cd slides && mvn verify      # slides -> slides??/target/generated-slides/index.
                              # plan   -> plan/target/generated-plan/index.html
 cd examples && mvn verify    # examples
 ./slides/spellcheck-ru.sh    # requires aspell with the Russian dictionary
+./slides/spellcheck-en.sh    # requires aspell with the English dictionary
 ```
