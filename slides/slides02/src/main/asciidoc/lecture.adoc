@@ -1,4 +1,4 @@
-= Software Testing. Лекция 2: Комбинаторный взрыв и статический анализ
+= Software Testing. Лекция 2: Пирамида, комбинаторный взрыв, статический анализ
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css
@@ -27,80 +27,81 @@ include::_doc_general_attributes.adoc[]
 
 :!figure-caption:
 
-== The testing pyramid
+== Пирамида тестирования
 
-== Martin Fowler’s pyramid
+== Пирамида Мартина Фаулера
 
 // Reference: https://martinfowler.com/bliki/TestPyramid.html
 // Image creator/license not specified.
-image::qa101-2.png[Martin Fowler’s pyramid,width=900]
+image::qa101-2.png[Пирамида Мартина Фаулера,width=900]
 
 https://martinfowler.com/bliki/TestPyramid.html[martinfowler.com/bliki/TestPyramid.html]
 
-== Alister Scott’s pyramid
+== Пирамида Алистера Скотта
 
 // Attribution: Alister Scott / WatirMelon.
 // Reference: https://alisterscott.github.io/TestingPyramids.html
-image::qa101-3.jpg[Alister Scott’s pyramid,width=850]
+image::qa101-3.jpg[Пирамида Алистера Скотта,width=850]
 
 https://alisterscott.github.io/TestingPyramids[alisterscott.github.io/TestingPyramids]
 
-== Hierarchy of software components (by size & complexity)
+== Иерархия компонентов ПО (по размеру и сложности)
 
 [cols="1",frame=all,grid=rows]
 |===
-|Applications
-|Services
-|Components
-|Functions and classes
+|Приложения
+|Сервисы
+|Компоненты
+|Функции и классы
 |===
 
-== Kinds of tests == the size of SUT
+== Вид теста == размер SUT
 
-_Roughly speaking_
+_Грубо говоря_
 
-* Unit tests test functions and classes
-* Component test tests components (combinations of classes)
-* Integration test tests services / APIs
-* E2e test tests application as a whole
+* Unit-тесты проверяют функции и классы
+* Компонентные тесты проверяют компоненты (сочетания классов)
+* Интеграционные тесты проверяют сервисы / API
+* E2e-тесты проверяют приложение целиком
 
-The higher the level, the bigger is the piece we’re testing
+Чем выше уровень, тем крупнее проверяемая часть системы
 
-== The Confusion About Testing Terminology
+== Путаница в терминологии тестирования
 
-[quote,Martin Fowler]
+// The article is by Ham Vocke, published on martinfowler.com.
+[quote,"Ham Vocke, The Practical Test Pyramid"]
 ____
 “Talking about different test classifications is always difficult. What I mean when I talk about unit tests can be slightly different from your understanding. With integration tests it's even worse.”
 ____
 
 https://martinfowler.com/articles/practical-test-pyramid.html#TheConfusionAboutTestingTerminology[martinfowler.com/articles/practical-test-pyramid.html]
 
-== SUT & dependencies
+== SUT и зависимости
 
-No component in software can function in isolation. Just like power supply is needed for every electronic component, every software component needs external services or _dependencies_
+Ни один программный компонент не работает в изоляции. Как электронному компоненту нужно питание, так программному нужны внешние сервисы -- _зависимости_
 
-image::qa101-diagram-7.svg[SUT and dependencies,width=600,height=230]
+image::qa101-diagram-7.svg[SUT и зависимости,width=600,height=230]
 
-* This picture works on every level.
-* At the “unit” level dependencies are other units. At the service level they are other services (such as Oracle Database)
-* Dependencies can be self-made or 3rd-party. Neither of which guarantees them to be bug-free.
+* Эта картина верна на каждом уровне.
+* На уровне unit-тестов зависимости -- это другие классы и функции, на уровне сервисов -- другие сервисы (например, Oracle Database).
+* Зависимости бывают собственные и сторонние. Ни те, ни другие не гарантированы от багов.
 
 
-== Test flakiness
+== Нестабильность тестов
 
-Flaky test: test fails, but it doesn’t mean that there’s a bug in the system
+Нестабильный (_flaky_) тест: тест падает, но это не значит, что в системе есть баг
 
 // Editorial note: an intermittent failure
 // can also expose a real product bug; this sentence is not a complete definition of flakiness.
 
-== The law of testing
+== Закон тестирования
 
-The bigger the test, the higher is the “flakiness”
+Чем крупнее тест, тем выше его нестабильность
 
-* When many components are involved, some of those which are not part of the SUT may fail
-* It takes more time to execute
-* Network may fail
-* Asynchronous communication is always flaky → see https://inponomarev.github.io/mocks-talk/index-en#/_thought_experiment_limitations_of_asynchronous_tests[inponomarev.github.io/mocks-talk/index-en#/_thought_experiment_limitations_of_asynchronous_tests]
+* Когда компонентов много, может отказать и то, что не входит в SUT
+* Тест дольше выполняется
+* Может отказать сеть
+* Асинхронное взаимодействие всегда нестабильно → см. link:++https://inponomarev.github.io/mocks-talk/#/_мысленный_эксперимент_ограниченность_асинхронных_тестов++[+inponomarev.github.io/mocks-talk/#/_мысленный_эксперимент_ограниченность_асинхронных_тестов+]
 
 // Editorial note for later discussion: "always flaky" and "law" are not universal guarantees.
 
@@ -119,19 +120,19 @@ The bigger the test, the higher is the “flakiness”
 * Чем «крупнее» (выше по пирамиде) тест, тем выше значение stem:[P].
 * Таким образом, чтобы держать под контролем общую вероятность падения, мы можем позволить себе тем меньшее число тестов, чем тесты «крупнее»
 
-== Thus the pyramid: the higher the level, the less is the number of tests!
+== Отсюда пирамида: чем выше уровень, тем меньше тестов!
 
 // Attribution: Alister Scott / WatirMelon.
 // Reference: https://alisterscott.github.io/TestingPyramids.html
-image::qa101-19.jpg[Testing pyramid,width=800]
+image::qa101-19.jpg[Пирамида тестирования,width=800]
 
-In no way this should be considered as an exhaustive list of “levels”
+Это ни в коем случае не исчерпывающий список уровней
 
-== What not to do (antipattern, poor culture)
+== Как делать не надо (антипаттерн, низкая культура)
 
 // Attribution: Alister Scott / WatirMelon.
 // Reference: https://alisterscott.github.io/TestingPyramids.html
-image::qa101-20.jpg[Software testing ice-cream cone anti-pattern,width=480]
+image::qa101-20.jpg[Антипаттерн «рожок мороженого»,width=480]
 
 == Пирамида как серия фильтров
 
