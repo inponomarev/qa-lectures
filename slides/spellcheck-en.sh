@@ -5,7 +5,7 @@ DICT="$PWD/dict-en.txt"
 echo "Running English spellchecking..."
 
 # Only the visible text is checked: drop comments, document attributes, formulas,
-# block attributes, includes, image file names, URLs, inline code and Cyrillic.
+# block attributes, includes, image file names, URLs, inline code, HTML tags and Cyrillic.
 strip_markup() {
   sed -E \
     -e '/^\+\+\+\+/,/^\+\+\+\+/d' \
@@ -19,6 +19,7 @@ strip_markup() {
     -e 's/`[^`]*`/ /g' \
     -e 's#https?://[^][ ]*(\[[^]]*\])?# #g' \
     -e 's/\{[a-z0-9-]+\}/ /g' \
+    -e 's#</?[a-z][^>]*># #g' \
     -e 's/[^ -~’]/ /g'
 }
 
