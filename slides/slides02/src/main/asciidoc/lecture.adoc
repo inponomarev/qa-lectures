@@ -22,6 +22,8 @@ include::_doc_general_attributes.adoc[]
 :revealjs_width: 1600
 :revealjs_height: 900
 :zsp: &#8203;
+:stem: latexmath
+:docinfo: shared
 
 :!figure-caption:
 
@@ -33,7 +35,7 @@ include::_doc_general_attributes.adoc[]
 // Image creator/license not specified.
 image::qa101-2.png[Martin Fowler’s pyramid,width=900]
 
-https://martinfowler.com/bliki/TestPyramid.html
+https://martinfowler.com/bliki/TestPyramid.html[martinfowler.com/bliki/TestPyramid.html]
 
 == Alister Scott’s pyramid
 
@@ -41,7 +43,7 @@ https://martinfowler.com/bliki/TestPyramid.html
 // Reference: https://alisterscott.github.io/TestingPyramids.html
 image::qa101-3.jpg[Alister Scott’s pyramid,width=850]
 
-https://alisterscott.github.io/TestingPyramids.html
+https://alisterscott.github.io/TestingPyramids[alisterscott.github.io/TestingPyramids]
 
 == Hierarchy of software components (by size & complexity)
 
@@ -71,7 +73,7 @@ ____
 “Talking about different test classifications is always difficult. What I mean when I talk about unit tests can be slightly different from your understanding. With integration tests it's even worse.”
 ____
 
-https://martinfowler.com/articles/practical-test-pyramid.html#TheConfusionAboutTestingTerminology
+https://martinfowler.com/articles/practical-test-pyramid.html#TheConfusionAboutTestingTerminology[martinfowler.com/articles/practical-test-pyramid.html]
 
 == SUT & dependencies
 
@@ -98,13 +100,13 @@ The bigger the test, the higher is the “flakiness”
 * When many components are involved, some of those which are not part of the SUT may fail
 * It takes more time to execute
 * Network may fail
-* Asynchronous communication is always flaky → see https://inponomarev.github.io/mocks-talk/index-en.html#/_thought_experiment_limitations_of_asynchronous_tests
+* Asynchronous communication is always flaky → see https://inponomarev.github.io/mocks-talk/index-en#/_thought_experiment_limitations_of_asynchronous_tests[inponomarev.github.io/mocks-talk/index-en#/_thought_experiment_limitations_of_asynchronous_tests]
 
 // Editorial note for later discussion: "always flaky" and "law" are not universal guarantees.
 
 == Обоснование пирамиды с точки зрения вероятностей
 
-Вероятность ложно-негативного результата: грубое приближение
+Вероятность ложноположительного результата: грубое приближение
 
 [stem]
 ++++
@@ -112,10 +114,10 @@ The bigger the test, the higher is the “flakiness”
 1 - (1-P)^N \simeq PN
 ++++
 
-* stem:[P] - вероятность "ложного падения" одного теста (в целом малое значение)
-* stem:[N] - количество тестов
-* Чем "крупнее" (выше по пирамиде) тест, тем выше значение stem:[P].
-* Таким образом, чтобы держать под контролем общую вероятность падения, мы можем позволить себе тем меньшее число тестов, чем тесты "крупнее"
+* stem:[P] -- вероятность «ложного падения» одного теста (в целом малое значение)
+* stem:[N] -- количество тестов
+* Чем «крупнее» (выше по пирамиде) тест, тем выше значение stem:[P].
+* Таким образом, чтобы держать под контролем общую вероятность падения, мы можем позволить себе тем меньшее число тестов, чем тесты «крупнее»
 
 == Thus the pyramid: the higher the level, the less is the number of tests!
 

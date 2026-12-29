@@ -38,17 +38,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 calculator-bug.jpg — Softpedia; article by Bogdan Popa, 2018-04-05. Screenshot of Microsoft UI. Copyright SoftNews NET SRL / respective rights holders. No open license stated. Included as the specific illustration being discussed, not licensed as freely reusable stock.
 https://news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml
 
-water-filtration.jpg — Proaudio55, CC BY-SA 3.0. Resized.
-https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG
-https://creativecommons.org/licenses/by-sa/3.0/
-
-qa101-2.png — Referenced from Martin Fowler's Test Pyramid article; original picture creator/license not specified.
-https://martinfowler.com/bliki/TestPyramid.html
-
-qa101-3.jpg, qa101-19.jpg, qa101-20.jpg — Alister Scott / WatirMelon, as credited in the graphics. Unchanged. No open license asserted.
-https://alisterscott.github.io/TestingPyramids.html
-
-qa101-21.jpg — Noah Sussman. Optional offline illustration. No open license asserted.
-https://x.com/noahsussman/status/836612175707930625
-
 white_course.css — Derived from Hakim El Hattab's Reveal.js white theme. Standalone adaptation removes external font dependencies. See reveal.js license at https://github.com/hakimel/reveal.js/blob/master/LICENSE

@@ -13,12 +13,12 @@ set border 3 linewidth 2
 set bmargin 6
 unset key
 
-# Линии равного ожидаемого ущерба: x*y = C
+# Линии равного ожидаемого ущерба: x*y = D
 set samples 1000
 set rmargin 18
-set label "C = 1" at 1.02,1 font ",28"
-set label "C = 2" at 1.02,2 font ",28"
-set label "C = 3" at 1.02,3 font ",28"
+set label "D = 1" at 1.02,1 font ",28"
+set label "D = 2" at 1.02,2 font ",28"
+set label "D = 3" at 1.02,3 font ",28"
 iso(x, c) = (x > 0 && c/x <= 10) ? c/x : NaN
 
 plot \
