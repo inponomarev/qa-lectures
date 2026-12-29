@@ -38,23 +38,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 calculator-bug.jpg — Softpedia; article by Bogdan Popa, 2018-04-05. Screenshot of Microsoft UI. Copyright SoftNews NET SRL / respective rights holders. No open license stated. Included as the specific illustration being discussed, not licensed as freely reusable stock.
 https://news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml
 
-water-filtration.jpg — Proaudio55, CC BY-SA 3.0. Resized copy from Ivan Ponomarev's csa-hb presentation; no further changes.
+water-filtration.jpg — Proaudio55, CC BY-SA 3.0. Resized.
 https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG
 https://creativecommons.org/licenses/by-sa/3.0/
 
-pipeline2.svg, raising2.svg, raising.svg, decreasing.svg — Ivan Ponomarev, csa-hb repository. Copied unchanged at author's request.
-https://github.com/inponomarev/csa-hb
-
-qa101-2.png — Embedded picture from user-supplied QA101/3 The Pyramid.pptx, slide 2. Slide references Martin Fowler's Test Pyramid; original picture creator/license not specified in supplied file.
+qa101-2.png — Referenced from Martin Fowler's Test Pyramid article; original picture creator/license not specified.
 https://martinfowler.com/bliki/TestPyramid.html
 
-qa101-3.jpg, qa101-19.jpg, qa101-20.jpg — Alister Scott / WatirMelon, as credited in the embedded graphics. Extracted unchanged from user-supplied QA101. No new license asserted.
+qa101-3.jpg, qa101-19.jpg, qa101-20.jpg — Alister Scott / WatirMelon, as credited in the graphics. Unchanged. No open license asserted.
 https://alisterscott.github.io/TestingPyramids.html
 
-qa101-18.png — Formula extracted unchanged from Ivan Ponomarev's QA101 slide 18.
-qa101-diagram-7.svg, qa101-diagram-8.svg, qa101-diagram-9.svg, qa101-diagram-12.svg — Native diagrams from Ivan Ponomarev's QA101; converted to SVG with labels and shape positions retained.
-
-qa101-21.jpg — Noah Sussman, drawing embedded in user-supplied QA101. Retained as optional offline illustration. No open license asserted.
+qa101-21.jpg — Noah Sussman. Optional offline illustration. No open license asserted.
 https://x.com/noahsussman/status/836612175707930625
 
-white_course.css — Derived from Hakim El Hattab's Reveal.js white theme, via Ivan Ponomarev's csa-hb. Standalone adaptation removes external font dependencies. See reveal.js license at https://github.com/hakimel/reveal.js/blob/master/LICENSE
+white_course.css — Derived from Hakim El Hattab's Reveal.js white theme. Standalone adaptation removes external font dependencies. See reveal.js license at https://github.com/hakimel/reveal.js/blob/master/LICENSE

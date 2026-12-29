@@ -1,0 +1,49 @@
+digraph G {
+  graph [dpi=150];
+  rankdir=LR;
+ // splines=line;
+  nodesep=0.5;
+  ranksep=0.8;
+
+  node [fontsize=18];
+  edge [arrowsize=0.9];
+
+  input  [shape=plaintext, label=<<I>I</I>>];
+  output [shape=plaintext, label=<<I>O</I>>];
+
+  subgraph cluster0 {
+    label=<<I>E</I>>;
+    fontsize=18;
+    labeljust=l;
+    style="dashed,rounded";
+    margin=20;
+
+    before [
+      shape=rectangle,
+      style=rounded,
+      width=1.2,
+      height=0.6,
+      label=<<I>S</I><SUB>n</SUB>>
+    ];
+ }
+    action [
+      shape=point,
+      width=0.18,
+      xlabel=<<I>F</I>>
+    ];
+
+    after [
+      shape=rectangle,
+      style=rounded,
+      width=1.2,
+      height=0.6,
+      label=<<I>S</I><SUB>n+1</SUB>>
+    ];
+
+    before -> action [style=dashed, weight=10];
+    action -> after  [style=dashed, weight=10];
+
+
+  input -> action;
+  action -> output;
+}
