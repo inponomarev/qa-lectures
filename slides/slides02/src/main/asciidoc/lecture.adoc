@@ -27,32 +27,417 @@ include::_doc_general_attributes.adoc[]
 
 :!figure-caption:
 
-== Пирамида тестирования
+== Глава 2.1. Наблюдаемость и неразрешимая проблема асинхронных тестов
 
-== Пирамида Мартина Фаулера
+== Как понять, что этап Act завершён?
 
-// Reference: https://martinfowler.com/bliki/TestPyramid.html
-// Image creator/license not specified.
-image::qa101-2.png[Пирамида Мартина Фаулера,width=900]
+// Тайм-ауты по умолчанию не заданы:
+// JUnit: https://docs.junit.org/5.13.4/user-guide/index.html#writing-tests-declarative-timeouts
+// Java HttpRequest: https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpRequest.Builder.html
+// Python requests: https://requests.readthedocs.io/en/latest/user/quickstart/#timeouts
+// UI-тесты и гонки: https://www.selenium.dev/documentation/webdriver/waits/
+// 202 Accepted: https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted
+[cols="20,40a,40a"]
+|===
+|
+| *Синхронный тест*
+| *Асинхронный тест*
 
-https://martinfowler.com/bliki/TestPyramid.html[martinfowler.com/bliki/TestPyramid.html]
+| Act завершён
+| SUT вернула управление тесту
+| Проявился результат: тест периодически проверяет состояние SUT (polling)
 
-== Пирамида Алистера Скотта
+| SUT зависла
+| Зависает тест, а с ним и весь набор, если не задан таймаут
+| Тест падает по таймауту
 
-// Attribution: Alister Scott / WatirMelon.
-// Reference: https://alisterscott.github.io/TestingPyramids.html
-image::qa101-3.jpg[Пирамида Алистера Скотта,width=850]
+| Примеры
+|
+* Вызов функции или метода
+* HTTP-запрос с готовым результатом в ответе
+|
+* Большинство UI-тестов, включая браузерные
+* Очередь или шина данных: ждём ответное сообщение
+* HTTP `202 Accepted`: запрос принят, но ещё не выполнен
+|===
 
-https://alisterscott.github.io/TestingPyramids[alisterscott.github.io/TestingPyramids]
+== Типичный браузерный тест
+
+[cols="<.^70a,<.^30a",frame=none,grid=none]
+|===
+|
+Нажимаем кнопку
+|
+[plantuml,calculator-input,format=svg]
+----
+@startsalt
+scale 3
+{+
+  "2 + 2 "
+  [  =  ]
+}
+@endsalt
+----
+|===
+
+== Типичный браузерный тест
+
+[cols="<.^70a,<.^30a",frame=none,grid=none]
+|===
+|
+Ждём результата
+|
+[plantuml,calculator-waiting,format=svg]
+----
+@startsalt
+scale 3
+{+
+  "<&loop-circular><color:white>.</color>   "
+  [  <color:#BBBBBB>=</color>  ]
+}
+@endsalt
+----
+|===
+
+== Типичный браузерный тест
+
+[cols="<.^70a,<.^30a",frame=none,grid=none]
+|===
+|
+Результат выведен
+|
+[plantuml,calculator-result,format=svg]
+----
+@startsalt
+scale 3
+{+
+  "4     "
+  [  =  ]
+}
+@endsalt
+----
+|===
+
+== Мысленный эксперимент: ограниченность асинхронных тестов
+
+Мы ввели 2 + 2 и ожидаем, что система вернёт нам _только_ 4.
+
+[cols="70a,30a",frame=none,grid=none]
+|===
+|
+|
+image::calculator-input.svg[]
+|===
+
+== Мысленный эксперимент: ограниченность асинхронных тестов
+
+Мы ввели 2 + 2 и ожидаем, что система вернёт нам _только_ 4.
+
+[cols="70a,30a",frame=none,grid=none]
+|===
+|
+[%step]
+[none]
+* image:yellow_circle.png[] 2 секунды. Нет ответа.
+* image:yellow_circle.png[] 3 секунды. Нет ответа.
+|
+image::calculator-waiting.svg[]
+|===
+
+== Мысленный эксперимент: ограниченность асинхронных тестов
+
+Мы ввели 2 + 2 и ожидаем, что система вернёт нам _только_ 4.
+
+[cols="70a,30a",frame=none,grid=none]
+|===
+|
+[none]
+* image:yellow_circle.png[] 2 секунды. Нет ответа.
+* image:yellow_circle.png[] 3 секунды. Нет ответа.
+* image:checkmark.png[] 4 секунды. Ответ «4». Расходимся?
+
+[%step]
+[none]
+* image:checkmark.png[] 5 секунд. Тишина.
+* image:checkmark.png[] 6 секунд. Тишина.
+|
+image::calculator-result.svg[]
+|===
+
+== Мысленный эксперимент: ограниченность асинхронных тестов
+
+Мы ввели 2 + 2 и ожидаем, что система вернёт нам _только_ 4.
+
+[cols="70a,30a",frame=none,grid=none]
+|===
+|
+[none]
+* image:yellow_circle.png[] 2 секунды. Нет ответа.
+* image:yellow_circle.png[] 3 секунды. Нет ответа.
+* image:checkmark.png[] 4 секунды. Ответ «4». Расходимся?
+* image:checkmark.png[] 5 секунд. Тишина.
+* image:checkmark.png[] 6 секунд. Тишина.
+* image:cross_mark.png[] 7 секунд. Ответ «42»!
+|
+[plantuml,calculator-wrong,format=svg]
+----
+@startsalt
+scale 3
+{+
+  "42    "
+  [  =  ]
+}
+@endsalt
+----
+|===
+
+== Фундаментальная проблема асинхронного теста: ждать или не ждать?
+
+* Это финальный результат или мы недостаточно долго ждали?
+* "Окончательность" результата можно определить специальной меткой или форматом (что не всегда бывает в приложениях потоковой обработки данных), и в таком случае задача сводится к вопросу: _система зависла или надо ещё подождать?_
+
+
+== Выбор времени таймаута
+
+Пусть длительность процесса stem:[\tau] распределена экспоненциально со средним stem:[T]:
+
+[stem]
+++++
+\Large P(\tau \le t) = 1 - e^{-t/T} = p
+\quad\Rightarrow\quad
+t = T \ln\frac{1}{1-p}
+++++
+
+[cols="40,20,20,20"]
+|===
+|*Вероятность успеть, stem:[p]* |90% |99% |99,9%
+|*Таймаут, stem:[t]* |stem:[2{,}3\,T] |stem:[4{,}6\,T] |stem:[6{,}9\,T]
+|===
+
+== Один прогон выполняет много тестов
+
+Пусть есть stem:[N] независимых тестов, и все должны успеть с вероятностью stem:[q]:
+
+// Приближение: 1 - q^{1/N} \approx (1 - q)/N. При q >= 0,9 ошибка не больше 0,06 T.
+[stem]
+++++
+\Large \left(1 - e^{-t/T}\right)^N = q
+\quad\Rightarrow\quad
+t = T \ln\frac{1}{1-q^{1/N}} \approx T \ln\frac{N}{1-q}
+++++
+
+[cols="40,20,20,20"]
+|===
+|*Вероятность успеть всем, stem:[q]* |90% |95% |99%
+|*Таймаут, stem:[t]* |stem:[(\ln N + 2{,}3)\,T] |stem:[(\ln N + 3)\,T] |stem:[(\ln N + 4{,}6)\,T]
+|*При stem:[N = 100]* |stem:[6{,}9\,T] |stem:[7{,}6\,T] |stem:[9{,}2\,T]
+|*При stem:[N = 1000]* |stem:[9{,}2\,T] |stem:[9{,}9\,T] |stem:[11{,}5\,T]
+|*При stem:[N = 10\,000]* |stem:[11{,}5\,T] |stem:[12{,}2\,T] |stem:[13{,}8\,T]
+|===
+
+* stem:[10T] -- разумный выбор,
+* у распределений реальных процессов бывают «тяжёлые хвосты».
+
+== Выбор времени таймаута
+
+// Selenide: https://selenide.org/javadoc/current/com/codeborne/selenide/Configuration.html#timeout
+// Cypress, defaultCommandTimeout: https://docs.cypress.io/app/references/configuration
+// Playwright, expect timeout: https://playwright.dev/docs/test-timeouts
+// WebdriverIO, waitforTimeout: https://webdriver.io/docs/timeouts
+// Другие значения: Capybara 2 с; TestCafe 10 с на поиск элемента и 3 с на проверку.
+// Опрос JupiterResearch по заказу Akamai, 1058 покупателей, подробнее: https://www.govtech.com/archive/Research-Identifies-Four-Second-Threshold-of.html
+[cols="50,50",width=70%]
+|===
+|*Инструмент* |*Таймаут по умолчанию*
+|Selenide, Cypress |4 с
+|Playwright, WebdriverIO |5 с
+|===
+
+* Опрос JupiterResearch (2006): интернет-покупатель ждёт загрузки страницы 4 секунды, потом готов уйти +
+https://digitaltrends.com/home/web-shoppers-only-wait-four-seconds[digitaltrends.com/home/web-shoppers-only-wait-four-seconds]
+* Это психология, а не инженерный расчёт: ответа нет 4 секунды -- человек решает, что система «не работает нормально».
+* По нашим выкладкам получается, что для надёжности тестов среднее время обработки должно быть в *10 раз меньше таймаута*.
+
+== Awaitility: частичное решение проблемы с асинхронным тестом
+
+[source,java]
+-----
+Awaitility.await().atMost(10, SECONDS).until(() ->
+                  { // returns true
+                  });
+-----
+
+image:yellow_circle.png[]
+
+[plantuml,step1,png]
+----
+@startuml
+!pragma teoz true
+skinparam dpi 200
+hide footbox
+-> Awaitility: until
+activate Awaitility
+{start} Awaitility -> conditionEvaluator: call                                               .
+conditionEvaluator --> Awaitility: false
+
+@enduml
+----
+
+== Awaitility: частичное решение проблемы с асинхронным тестом
+
+[source,java]
+-----
+Awaitility.await().atMost(10, SECONDS).until(() ->
+                  { // returns true
+                  });
+-----
+
+image:yellow_circle.png[]
+
+[plantuml,step2,png]
+----
+@startuml
+!pragma teoz true
+skinparam dpi 200
+hide footbox
+-> Awaitility: until
+activate Awaitility
+{start} Awaitility -> conditionEvaluator: call                                               .
+conditionEvaluator --> Awaitility: false
+Awaitility -> conditionEvaluator: call
+conditionEvaluator --> Awaitility: false
+
+@enduml
+----
+
+== Awaitility: частичное решение проблемы с асинхронным тестом
+
+[source,java]
+-----
+Awaitility.await().atMost(10, SECONDS).until(() ->
+                  { // returns true
+                  });
+-----
+
+image:checkmark.png[]
+
+[plantuml, awaitility-pass, png]
+----
+@startuml
+!pragma teoz true
+skinparam dpi 200
+hide footbox
+-> Awaitility: until
+activate Awaitility
+{start} Awaitility -> conditionEvaluator: call                                               .
+conditionEvaluator --> Awaitility: false
+...
+
+Awaitility -> conditionEvaluator: call
+{end} conditionEvaluator --> Awaitility: **true**
+{start} <-> {end} : < 10 s
+<-- Awaitility
+deactivate Awaitility
+@enduml
+----
+
+== Awaitility: падение теста
+
+[source,java]
+-----
+Awaitility.await().atMost(10, SECONDS).until(()->
+                  { // returns false for more than 10 seconds
+                  });
+-----
+
+image::cross_mark.png[]
+
+[plantuml, awaitility-fail, png]
+----
+@startuml
+!pragma teoz true
+skinparam dpi 180
+hide footbox
+-> Awaitility: until
+activate Awaitility
+{start} Awaitility -> conditionEvaluator: call                                               .
+conditionEvaluator --> Awaitility: false
+...
+
+Awaitility -> conditionEvaluator: call
+{end} conditionEvaluator --> Awaitility: **false**
+{start} <-> {end} : > 10 s
+[x<-- Awaitility: ConditionTimeoutException
+deactivate Awaitility
+@enduml
+----
+== Возможности Awaitility DSL
+
+* `atLeast` (не должно произойти раньше)
+* `atMost` (не должно произойти позже)
+* `during` (должно происходить на протяжении интервала)
+* период опроса:
+** постоянный (1, 2, 3, 4...)
+** Фибоначчи (1, 2, 3, 5...)
+** экспоненциальный (1, 2, 4, 8...)
+* *Awaitility ускоряет асинхронные тесты, но не преодолевает фундаментальную проблему асинхронных тестов*
+
+== Неявное ожидание в Selenide и Playwright
+
+[cols="50a,50a"]
+|===
+|
+Selenide, Java
+// Это Java, но подсветка Java выделяет $ как ошибку
+
+[source,javascript]
+----
+/* ARRANGE */
+$("input").setValue("2+2");
+
+/* ACT */
+$("button").click();
+
+/* ASSERT */
+/* ждём до 4 с */
+$("input").shouldHave(
+  exactValue("4"));
+----
+
+|
+Playwright, Javascript
+
+[source,javascript]
+----
+/* ARRANGE */
+await page.locator('input')
+  .fill('2+2');
+/* ACT */
+await page.locator('button').click();
+
+/* ASSERT */
+/* ждём до 5 с */
+await expect(page.locator('input'))
+  .toHaveValue('4');
+----
+
+|===
+
+== Глава 2.2. Пирамида тестирования
+
 
 == Иерархия компонентов ПО (по размеру и сложности)
 
-[cols="1",frame=all,grid=rows]
+// Стойка: Jon Parise, CC BY-SA 2.0. Cropped, resized. https://commons.wikimedia.org/wiki/File:RIT_CSH_-_Server_Rack_(183855952).jpg
+// Плата: Raimond Spekking, CC BY-SA 4.0. Resized. https://commons.wikimedia.org/wiki/File:Auerswald_COMander_Basic_-_Mainboard-2359.jpg
+// Чип: Mister rf, CC BY-SA 4.0. Resized. https://commons.wikimedia.org/wiki/File:Marvell_88E6083-LGR1.jpg
+// Транзистор в корпусе SOT-23: Leapfrog, public domain. Resized. https://commons.wikimedia.org/wiki/File:SOT23.jpg
+[cols="<.^2,^.^1",width=60%,frame=all,grid=rows]
 |===
-|Приложения
-|Сервисы
-|Компоненты
-|Функции и классы
+|Приложения       | image:hw-rack.jpg[Оборудование в серверной стойке,height=150]
+|Сервисы          | image:hw-board.jpg[Печатная плата,height=150]
+|Компоненты       | image:hw-chip.jpg[Микросхема,height=150]
+|Функции и классы | image:hw-transistor.jpg[Транзистор,height=150]
 |===
 
 == Вид теста == размер SUT
@@ -101,7 +486,7 @@ image::qa101-diagram-7.svg[SUT и зависимости,width=600,height=230]
 * Когда компонентов много, может отказать и то, что не входит в SUT
 * Тест дольше выполняется
 * Может отказать сеть
-* Асинхронное взаимодействие всегда нестабильно → см. link:++https://inponomarev.github.io/mocks-talk/#/_мысленный_эксперимент_ограниченность_асинхронных_тестов++[+inponomarev.github.io/mocks-talk/#/_мысленный_эксперимент_ограниченность_асинхронных_тестов+]
+* Асинхронное взаимодействие всегда нестабильно (см. главу 2.1)
 
 // Editorial note for later discussion: "always flaky" and "law" are not universal guarantees.
 
@@ -122,9 +507,21 @@ image::qa101-diagram-7.svg[SUT и зависимости,width=600,height=230]
 
 == Отсюда пирамида: чем выше уровень, тем меньше тестов!
 
+Пирамида Мартина Фаулера
+
+// Reference: https://martinfowler.com/bliki/TestPyramid.html
+// Image creator/license not specified.
+image::qa101-2.png[Пирамида Мартина Фаулера,width=900]
+
+https://martinfowler.com/bliki/TestPyramid.html[martinfowler.com/bliki/TestPyramid.html]
+
+== Пирамида Алистера Скотта
+
 // Attribution: Alister Scott / WatirMelon.
 // Reference: https://alisterscott.github.io/TestingPyramids.html
-image::qa101-19.jpg[Пирамида тестирования,width=800]
+image::qa101-3.jpg[Пирамида Алистера Скотта,width=850]
+
+https://alisterscott.github.io/TestingPyramids[alisterscott.github.io/TestingPyramids]
 
 Это ни в коем случае не исчерпывающий список уровней
 

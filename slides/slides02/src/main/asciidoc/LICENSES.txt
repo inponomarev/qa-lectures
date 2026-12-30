@@ -12,3 +12,21 @@ https://alisterscott.github.io/TestingPyramids.html
 
 qa101-21.jpg — Noah Sussman. Optional offline illustration. No open license asserted.
 https://x.com/noahsussman/status/836612175707930625
+
+hw-rack.jpg — Jon Parise, CC BY-SA 2.0. Cropped and resized.
+https://commons.wikimedia.org/wiki/File:RIT_CSH_-_Server_Rack_(183855952).jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+
+hw-board.jpg — © Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons). Resized.
+https://commons.wikimedia.org/wiki/File:Auerswald_COMander_Basic_-_Mainboard-2359.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+hw-chip.jpg — Mister rf, CC BY-SA 4.0. Resized.
+https://commons.wikimedia.org/wiki/File:Marvell_88E6083-LGR1.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+hw-transistor.jpg — Leapfrog at Dutch Wikipedia, public domain. Resized.
+https://commons.wikimedia.org/wiki/File:SOT23.jpg
+
+selenide_logo.png — logo of the Selenide project. Unchanged. No open license asserted.
+https://selenide.org
