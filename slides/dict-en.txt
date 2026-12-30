@@ -2,9 +2,11 @@ personal_ws-1.1 en 0 utf-8
 ACHS
 Alister
 Appium
+Awaitility
 BDD
 CDCR
 DOJ
+DSL
 Edsger
 GC
 JIT
@@ -14,6 +16,7 @@ PBT
 PDP
 SUT
 Selenide
+Selenide's
 Stateful
 TLA
 TestNG
@@ -23,11 +26,15 @@ UI
 Vitest
 WebdriverIO
 antipattern
+endsalt
 enduml
 footbox
 gRPC
 lbf
 liveness
+pragma
 pytest
 skinparam
+startsalt
 startuml
+teoz

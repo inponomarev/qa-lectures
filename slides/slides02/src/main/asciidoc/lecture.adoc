@@ -173,8 +173,8 @@ image::calculator-result.svg[]
 |
 [none]
 * image:yellow_circle.png[] 2 секунды. Нет ответа.
-* image:yellow_circle.png[] 3 секунды. Нет ответа.
-* image:checkmark.png[] 4 секунды. Ответ «4». Расходимся?
+* image:yellow_circle.png[] 3 секунды. Нет ответа. Тест провален?
+* image:checkmark.png[] 4 секунды. Ответ «4». Тест пройден?
 * image:checkmark.png[] 5 секунд. Тишина.
 * image:checkmark.png[] 6 секунд. Тишина.
 * image:cross_mark.png[] 7 секунд. Ответ «42»!
@@ -235,7 +235,7 @@ t = T \ln\frac{1}{1-q^{1/N}} \approx T \ln\frac{N}{1-q}
 |*При stem:[N = 10\,000]* |stem:[11{,}5\,T] |stem:[12{,}2\,T] |stem:[13{,}8\,T]
 |===
 
-* stem:[10T] -- разумный выбор,
+* stem:[10T] -- разумный выбор, но *100% гарантии не даст никто*
 * у распределений реальных процессов бывают «тяжёлые хвосты».
 
 == Выбор времени таймаута
@@ -371,7 +371,8 @@ Awaitility -> conditionEvaluator: call
 deactivate Awaitility
 @enduml
 ----
-== Возможности Awaitility DSL
+
+== Режимы проверок Awaitility
 
 * `atLeast` (не должно произойти раньше)
 * `atMost` (не должно произойти позже)
@@ -425,7 +426,6 @@ await expect(page.locator('input'))
 
 == Глава 2.2. Пирамида тестирования
 
-
 == Иерархия компонентов ПО (по размеру и сложности)
 
 // Стойка: Jon Parise, CC BY-SA 2.0. Cropped, resized. https://commons.wikimedia.org/wiki/File:RIT_CSH_-_Server_Rack_(183855952).jpg
@@ -434,24 +434,38 @@ await expect(page.locator('input'))
 // Транзистор в корпусе SOT-23: Leapfrog, public domain. Resized. https://commons.wikimedia.org/wiki/File:SOT23.jpg
 [cols="<.^2,^.^1",width=60%,frame=all,grid=rows]
 |===
-|Приложения       | image:hw-rack.jpg[Оборудование в серверной стойке,height=150]
-|Сервисы          | image:hw-board.jpg[Печатная плата,height=150]
-|Компоненты       | image:hw-chip.jpg[Микросхема,height=150]
 |Функции и классы | image:hw-transistor.jpg[Транзистор,height=150]
+|Компоненты       | image:hw-chip.jpg[Микросхема,height=150]
+|Сервисы          | image:hw-board.jpg[Печатная плата,height=150]
+|Приложения       | image:hw-rack.jpg[Оборудование в серверной стойке,height=150]
 |===
 
 == Вид теста == размер SUT
 
-_Грубо говоря_
+[cols="<.^2,<.^2,^.^1",frame=all,grid=rows]
+|===
+| Unit-тесты          |Функции и классы | image:hw-transistor.jpg[Транзистор,height=150]
+| Компонентные тесты   |Компоненты (сочетания классов)       | image:hw-chip.jpg[Микросхема,height=150]
+| Интеграционные тесты |Сервисы / API         | image:hw-board.jpg[Печатная плата,height=150]
+| End-to-end (e2e)-тесты |Приложения       | image:hw-rack.jpg[Оборудование в серверной стойке,height=150]
+|===
 
-* Unit-тесты проверяют функции и классы
-* Компонентные тесты проверяют компоненты (сочетания классов)
-* Интеграционные тесты проверяют сервисы / API
-* E2e-тесты проверяют приложение целиком
+== Smoke test -- термин, взятый из электронной инженерии
 
-Чем выше уровень, тем крупнее проверяемая часть системы
+<TODO доделай слайд.
 
-== Путаница в терминологии тестирования
+помести картинку в левую часть двухстолбцовой таблицы, дай ссылку на оригинальную статью:
+
+https://www.worldradiohistory.com/Archive-DX/73-magazine/73-magazine-1977/73-magazine-05-may-1977.pdf#page=30
+
+статья в американском радиолюбительском журнале 73 Magazine за май 1977 года, в статье о сборке радиопередатчика Heathkit HW-101,
+употребляя слово infamous автор рассчитывает, что читателям этот термин уже хорошо знаком.
+
+Дай определение smoke test в электронике и в программной инженерии>
+
+image::smoketest.png[]
+
+== Границы видов тестов точно не определены
 
 // The article is by Ham Vocke, published on martinfowler.com.
 [quote,"Ham Vocke, The Practical Test Pyramid"]
@@ -465,19 +479,26 @@ https://martinfowler.com/articles/practical-test-pyramid.html#TheConfusionAboutT
 
 Ни один программный компонент не работает в изоляции. Как электронному компоненту нужно питание, так программному нужны внешние сервисы -- _зависимости_
 
+<TODO: переделай эту картинку в graphviz диаграмму, в стиле диаграмм в районе слайда "Граф зависимостей" из предыдущей лекции>
 image::qa101-diagram-7.svg[SUT и зависимости,width=600,height=230]
 
 * Эта картина верна на каждом уровне.
 * На уровне unit-тестов зависимости -- это другие классы и функции, на уровне сервисов -- другие сервисы (например, Oracle Database).
 * Зависимости бывают собственные и сторонние. Ни те, ни другие не гарантированы от багов.
 
+== Граница теста — «срез» системы
+
+<TODO Скопируй сюда диаграмму "Как тестировать компоненты в изоляции?" с предыдущей лекции>
+
 
 == Нестабильность тестов
 
+
+<TODO: an intermittent failure  can also expose a real product bug; this sentence is not a complete definition of flakiness.
+Заполни слайд корректным определением flakyness>
+
 Нестабильный (_flaky_) тест: тест падает, но это не значит, что в системе есть баг
 
-// Editorial note: an intermittent failure
-// can also expose a real product bug; this sentence is not a complete definition of flakiness.
 
 == Закон тестирования
 
