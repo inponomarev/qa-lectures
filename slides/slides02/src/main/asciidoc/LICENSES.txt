@@ -33,3 +33,6 @@ https://selenide.org
 
 smoketest.png — excerpt from 73 Magazine, May 1977. Highlight added. No open license asserted.
 https://www.worldradiohistory.com/Archive-DX/73-magazine/73-magazine-1977/73-magazine-05-may-1977.pdf#page=30
+
+fontdialog.png — screenshot of the Microsoft Word Font dialog by BetterSolutions.com, as credited in the image. Unchanged. No open license asserted.
+https://bettersolutions.com

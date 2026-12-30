@@ -5,6 +5,7 @@ Appium
 Awaitility
 BDD
 CDCR
+Combinatorial
 DOJ
 DSL
 Edsger
@@ -12,8 +13,10 @@ GC
 Heathkit
 HW
 JIT
+Kacker
 Microbenchmark
 Mockito
+NIST
 PBT
 PDP
 SUT
@@ -28,10 +31,13 @@ UI
 Vitest
 WebdriverIO
 antipattern
+endif
 endsalt
 enduml
+endwhile
 footbox
 gRPC
+gcd
 lbf
 liveness
 pragma
