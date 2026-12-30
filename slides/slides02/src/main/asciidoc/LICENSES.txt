@@ -30,3 +30,6 @@ https://commons.wikimedia.org/wiki/File:SOT23.jpg
 
 selenide_logo.png — logo of the Selenide project. Unchanged. No open license asserted.
 https://selenide.org
+
+smoketest.png — excerpt from 73 Magazine, May 1977. Highlight added. No open license asserted.
+https://www.worldradiohistory.com/Archive-DX/73-magazine/73-magazine-1977/73-magazine-05-may-1977.pdf#page=30

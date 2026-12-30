@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=LR;
+  bgcolor=transparent;
+  nodesep=0.4;
+  ranksep=0.9;
+
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=20,
+        margin="0.25,0.2", color="#666666", fillcolor="#F2F2F2"];
+  edge [color="#666666", penwidth=1.5];
+
+  sut [label="SUT", fillcolor="#BBE1F6", color="#0072B2", penwidth=3];
+  d1 [label="Зависимость"];
+  d2 [label="Зависимость"];
+  d3 [label="Зависимость"];
+
+  // Зависимость слева: ребро обращено ради раскладки, стрелка по-прежнему идёт от SUT
+  d1 -> sut [dir=back];
+  sut -> d2;
+  sut -> d3;
+}

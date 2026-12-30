@@ -9,6 +9,8 @@ DOJ
 DSL
 Edsger
 GC
+Heathkit
+HW
 JIT
 Microbenchmark
 Mockito
