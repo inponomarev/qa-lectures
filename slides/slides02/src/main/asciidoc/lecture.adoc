@@ -263,7 +263,7 @@ https://digitaltrends.com/home/web-shoppers-only-wait-four-seconds[digitaltrends
 [source,java]
 -----
 Awaitility.await().atMost(10, SECONDS).until(() ->
-                  { // returns true
+                  { return isReady(); // returns true
                   });
 -----
 
@@ -288,7 +288,7 @@ conditionEvaluator --> Awaitility: false
 [source,java]
 -----
 Awaitility.await().atMost(10, SECONDS).until(() ->
-                  { // returns true
+                  { return isReady(); // returns true
                   });
 -----
 
@@ -315,7 +315,7 @@ conditionEvaluator --> Awaitility: false
 [source,java]
 -----
 Awaitility.await().atMost(10, SECONDS).until(() ->
-                  { // returns true
+                  { return isReady(); // returns true
                   });
 -----
 
@@ -346,7 +346,7 @@ deactivate Awaitility
 [source,java]
 -----
 Awaitility.await().atMost(10, SECONDS).until(()->
-                  { // returns false for more than 10 seconds
+                  { return isReady(); // false for over 10 seconds
                   });
 -----
 
