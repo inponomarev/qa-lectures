@@ -246,6 +246,10 @@ t = T \ln\frac{1}{1-q^{1/N}} \approx T \ln\frac{N}{1-q}
 // WebdriverIO, waitforTimeout: https://webdriver.io/docs/timeouts
 // Другие значения: Capybara 2 с; TestCafe 10 с на поиск элемента и 3 с на проверку.
 // Опрос JupiterResearch по заказу Akamai, 1058 покупателей, подробнее: https://www.govtech.com/archive/Research-Identifies-Four-Second-Threshold-of.html
+// Заметка, где среднему покупателю приписаны 4 секунды, без доли: https://digitaltrends.com/home/web-shoppers-only-wait-four-seconds
+// Доля известна по дословной цитате отчёта в статье по ссылке на слайде, оригинал отчёта не найден:
+// "Overall, 28 percent of online shoppers will not wait longer than four seconds for a Web site page to load before leaving. [...]
+// A full one-third of online shoppers with a broadband connection are unwilling to wait more than four seconds".
 [cols="50,50",width=70%]
 |===
 |*Инструмент* |*Таймаут по умолчанию*
@@ -253,9 +257,9 @@ t = T \ln\frac{1}{1-q^{1/N}} \approx T \ln\frac{N}{1-q}
 |Playwright, WebdriverIO |5 с
 |===
 
-* Опрос JupiterResearch (2006): интернет-покупатель ждёт загрузки страницы 4 секунды, потом готов уйти +
-https://digitaltrends.com/home/web-shoppers-only-wait-four-seconds[digitaltrends.com/home/web-shoppers-only-wait-four-seconds]
-* Это психология, а не инженерный расчёт: ответа нет 4 секунды -- человек решает, что система «не работает нормально».
+* Опрос JupiterResearch (2006): 28% интернет-покупателей не станут ждать загрузки страницы дольше 4 секунд, с широкополосным доступом -- треть +
+http://mincingthoughts.blogspot.com/2014/07/web-performance-standards-finding-value.html[mincingthoughts.blogspot.com/2014/07/web-performance-standards-finding-value.html]
+* Это психология, а не инженерный расчёт: ответа нет 4 секунды -- часть людей решает, что система «не работает нормально».
 * По нашим выкладкам получается, что для надёжности тестов среднее время обработки должно быть в *10 раз меньше таймаута*.
 
 == Awaitility: частичное решение проблемы с асинхронным тестом
