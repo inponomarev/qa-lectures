@@ -536,11 +536,13 @@ include::diagrams/dag-slice.dot[]
 
 == Отсюда пирамида: чем выше уровень, тем меньше тестов!
 
-Пирамида Мартина Фаулера
+Пирамида Майка Кона, рисунок из статьи Мартина Фаулера
 
 // Reference: https://martinfowler.com/bliki/TestPyramid.html
+// Автор пирамиды -- Mike Cohn, Succeeding with Agile, 2009. Фаулер, раздел Etymology:
+// "Most people know about the the Test Pyramid due to Mike Cohn, when he described it in his 2009 book Succeeding with Agile".
 // Image creator/license not specified.
-image::qa101-2.png[Пирамида Мартина Фаулера,width=900]
+image::qa101-2.png[Пирамида Майка Кона из статьи Мартина Фаулера,width=900]
 
 https://martinfowler.com/bliki/TestPyramid.html[martinfowler.com/bliki/TestPyramid.html]
 
