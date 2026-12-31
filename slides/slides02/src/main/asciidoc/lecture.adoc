@@ -139,7 +139,7 @@ image::calculator-input.svg[]
 [%step]
 [none]
 * image:yellow_circle.png[] 2 секунды. Нет ответа.
-* image:yellow_circle.png[] 3 секунды. Нет ответа.
+* image:yellow_circle.png[] 3 секунды. Нет ответа. Тест провален?
 |
 image::calculator-waiting.svg[]
 |===
