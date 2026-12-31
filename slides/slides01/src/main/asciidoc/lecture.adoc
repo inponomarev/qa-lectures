@@ -94,7 +94,7 @@ https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug[spectrum.ieee.
 
 |===
 
-== В чём ошибка?
+== Вторая авария в Якиме (1987): в чём ошибка?
 
 // Источник механизма и исправления: Leveson & Turner, раздел Yakima software problem.
 // https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html
@@ -130,6 +130,7 @@ https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug[spectrum.ieee.
 
 == Как исправить код?
 
+// Аварии в Тайлере: Leveson & Turner, https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html
 [source,text]
 ----
 Установить флаг:
@@ -137,6 +138,7 @@ https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug[spectrum.ieee.
 ----
 
 * В расследовании описано исправление: фиксированное ненулевое значение вместо инкремента.
+* Две аварии в Тайлере (1986) вызвала другая ошибка: система не замечала, что оператор исправил режим в пределах 8 секунд после ввода.
 * В целом, для медицинского прибора обязательно аппаратное дублирование системы безопасности независимым датчиком.
 
 == Therac-25: промежуточные выводы
