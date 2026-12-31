@@ -30,6 +30,7 @@ Therac
 UI
 Vitest
 WebdriverIO
+XP
 antipattern
 endif
 endsalt

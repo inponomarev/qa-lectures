@@ -518,18 +518,20 @@ include::gnuplot/bugs-pareto.gp[]
 // Attribution: Softpedia / Bogdan Popa (article, 2018-04-05); screenshot credited to Softpedia.
 // Copyright: SoftNews NET SRL / Microsoft UI. No open license stated; included for discussion of this exact screenshot.
 // Downloaded unchanged. No claim of CC or public-domain licensing.
+// Windows XP, Vista, 7, 8: https://www.askvg.com/microsoft-windows-calculator-bug/ (2012)
 image::calculator-bug.jpg[Скриншот исторической ошибки Windows Calculator,width=850]
 
 * Исторический пример: stem:[\sqrt{4} − 2] давало очень маленькое ненулевое число.
-* Баг существовал 10 лет, был исправлен в Windows 10 в апреле 2018 года (см.{nbsp}https://news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml[news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml]).
+* Баг существовал больше десяти лет (воспроизводился ещё в Windows XP), был исправлен в Windows 10 в апреле 2018 года (см.{nbsp}https://news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml[news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml]).
 
 == Откуда берётся маленький остаток?
 
 // Primary source: Raymond Chen, The Windows Calculator no longer generates tiny errors...
 // https://devblogs.microsoft.com/oldnewthing/20180704-00/?p=99165/
 // Background: https://devblogs.microsoft.com/oldnewthing/20160628-00/?p=93765
-* Итеративное численное вычисление квадратного корня может дать stem:[2 + \varepsilon], где stem:[\varepsilon]{nbsp}-- ничтожно малый и практически пренебрежимый артефакт вычислений.
-* Вычитание точного `2` оставляет stem:[\varepsilon].
+// Sign: sqrt(4) = 1.99999999999999999989317180305609, https://learn.microsoft.com/en-us/windows-insider/archive/new-in-rs5
+* Итеративное численное вычисление квадратного корня может дать stem:[2 - \varepsilon], где stem:[\varepsilon]{nbsp}-- ничтожно малый и практически пренебрежимый артефакт вычислений.
+* Вычитание точного `2` оставляет stem:[-\varepsilon].
 * Вычитание близких приближённых величин может уничтожить значащие цифры и выявить накопленную погрешность: *catastrophic cancellation*.
 
 // В этом историческом случае использовалась библиотека арифметики повышенной точности.
