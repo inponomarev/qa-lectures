@@ -5,7 +5,7 @@ set encoding utf8
 set xrange [0.8:6.2]
 set yrange [0:105]
 set xlabel "Число взаимодействующих факторов, t" font ",28"
-set ylabel "Отказов выявлено, %" font ",28"
+set ylabel "Доля отказов, %" font ",28"
 set tics nomirror out font ",28"
 set xtics 1
 set ytics 25

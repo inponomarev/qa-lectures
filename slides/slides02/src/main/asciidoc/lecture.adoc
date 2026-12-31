@@ -1020,12 +1020,15 @@ https://doi.org/10.6028/NIST.SP.800-142[doi.org/10.6028/NIST.SP.800-142]
 
 // Клон Fig. 1: Kuhn, Kacker, Lei. Estimating t-way Fault Profile Evolution During Testing, COMPSAC 2016.
 // Страница публикации: https://csrc.nist.gov/pubs/conference/2016/09/07/estimating-tway-fault-profile-evolution-during-tes/final
+// График построен по уже известным отказам: "The fault distributions were derived from failure reports for fielded software products",
+// одно распределение из семи (СУБД) -- по начальному тестированию.
+// Долю отказов, найденных t-wise набором, авторы не измеряли. При t = 3 среднее 91,43%, разброс от 75% до 99% (Table I).
 [gnuplot,t-way-failures,format=svg,width=1100,height=600]
 ----
 include::gnuplot/t-way-failures.gp[]
 ----
 
-3-wise покрытие выявляет 9 отказов из 10. Больше шести факторов не понадобилось ни разу +
+В изученных системах в среднем 9 отказов из 10 вызывало сочетание не более трёх факторов. Больше шести не понадобилось ни разу +
 https://doi.org/10.1109/COMPSAC.2016.110[doi.org/10.1109/COMPSAC.2016.110]
 
 == На практике: измеряем покрытие, а не строим набор
