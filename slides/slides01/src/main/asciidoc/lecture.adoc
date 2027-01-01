@@ -94,7 +94,7 @@ https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug[spectrum.ieee.
 
 |===
 
-== В чём ошибка?
+== Вторая авария в Якиме (1987): в чём ошибка?
 
 // Источник механизма и исправления: Leveson & Turner, раздел Yakima software problem.
 // https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html
@@ -130,6 +130,7 @@ https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug[spectrum.ieee.
 
 == Как исправить код?
 
+// Аварии в Тайлере: Leveson & Turner, https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html
 [source,text]
 ----
 Установить флаг:
@@ -137,6 +138,7 @@ https://spectrum.ieee.org/did-you-know-edison-coined-the-term-bug[spectrum.ieee.
 ----
 
 * В расследовании описано исправление: фиксированное ненулевое значение вместо инкремента.
+* Две аварии в Тайлере (1986) вызвала другая ошибка: система не замечала, что оператор исправил режим в пределах 8 секунд после ввода.
 * В целом, для медицинского прибора обязательно аппаратное дублирование системы безопасности независимым датчиком.
 
 == Therac-25: промежуточные выводы
@@ -240,9 +242,10 @@ image::spirit-panorama.jpg[Панорама Марса с вершины Husband
 ** это не было в приоритете (автоперезагрузка спасёт?)
 ** многодневная репетиция работы ровера была невозможна в рамках графика разработки программы
 
-== Калифорния, 2010-е: условно-досрочное освобождение из тюрем
+== Калифорния, 2010-е: освобождение без надзора
 
 // https://www.oig.ca.gov/wp-content/uploads/2019/05/Special-Report-California-Department-of-Corrections-and-Rehabilitations-Implementation-of-the-Non-Revocable-Parole-Program.pdf
+// Non-revocable parole: с. 1; оценка 450 по выборке 200 из 10 134: с. 12-13; причины 47 ошибок: с. 13-14; неполнота ACHS: с. 17-18.
 // https://www.latimes.com/archives/la-xpm-2011-may-26-la-me-prisons-20110526-story.html
 
 [plantuml, cdcr-doj, svg]
@@ -258,10 +261,10 @@ DOJ --> CDCR : сведения об арестах и судимостях из
 @enduml
 ----
 
-* Система «California Static Risk Assessment» определяет риск повторного совершения преступления по шкале от 1 до 5, лица с низким риском отпускаются из переполненных тюрем
+* Система «California Static Risk Assessment» определяет риск повторного совершения преступления по шкале от 1 до 5, лица без высокого риска могут после освобождения остаться без надзора (_non-revocable parole_)
 * Внешняя система содержала сведения об арестах, но зачастую не содержала сведений о результатах судебного разбирательства.
-* Отсутствие данных интерпретировалось как отсутствие судимости
-* Итог: 450 лиц с высоким риском насильственных преступлений были ошибочно выпущены по УДО.
+* В выборке из 200 дел риск неверно оценён в 47; в 31 случае из них подвела таблица сопоставления статей в самой системе.
+* Итог: по оценке на основе этой выборки, более 450 лиц с высоким риском насильственных преступлений ошибочно остались без надзора.
 
 == 2010-е годы, Великобритания: Horizon scandal
 
@@ -269,15 +272,19 @@ DOJ --> CDCR : сведения об арестах и судимостях из
 // Original: https://upload.wikimedia.org/wikipedia/commons/5/51/Dailly_Post_Office_-_geograph.org.uk_-_683536.jpg
 // Attribution: Mary and Angus Hogg, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/ . Unchanged.
 // Illustrative: Dailly (South Ayrshire), NOT the Dalmellington branch described on the slide.
+// Причина (Forced Log Out, повторные нажатия Enter): Technical Appendix, пункты 167 и 168:
+// https://www.judiciary.uk/wp-content/uploads/2019/12/bates-v-post-office-appendix-1.pdf
+// После принудительного выхода экран приёма наличных оставался открытым, и каждое нажатие Enter повторяло перевод.
+// Годы судебных преследований: Inquiry Final Report, Volume 1, пункт 1.7 (ссылка ниже).
 [cols="30a,70a",frame=none,grid=none]
 |===
 |image::post-office.jpg[Сельское почтовое отделение в Шотландии,width=398]
 |
 * В 2015 году сотрудница почтового отделения в Далмеллингтоне (Шотландия) переводила наличные между основным и выездным отделениями
 * Каждая сумка с наличными имела уникальный штрихкод. Она отсканировала сумку, содержащую £8{nbsp}000.
-* В результате по системе Horizon выездное отделение «получило» £32{nbsp}000 (зафиксирована «недостача» в £24{nbsp}000). Причина: нарушение идемпотентности в случае отмены операции по тайм-ауту
+* В результате по системе Horizon выездное отделение «получило» £32{nbsp}000 (зафиксирована «недостача» в £24{nbsp}000). Причина: нарушение идемпотентности -- после сбоя каждый Enter повторял перевод
 * 112 подобных случаев в 88 отделениях за пять лет. Были и другие баги.
-* Post Office подавала в суд на руководителей почтовых отделений.
+* Суды над руководителями отделений по данным Horizon шли раньше, в 2000–2013 годах.
 |===
 
 == Результат
@@ -299,7 +306,7 @@ DOJ --> CDCR : сведения об арестах и судимостях из
 * Баги существуют с 1870-х годов (завелись ещё в электрическом телеграфе)
 * Баг может
 ** Выпустить в человека смертельную дозу радиации
-** Выпустить опасного бандита из тюрьмы
+** Оставить опасного бандита без надзора
 ** Сломать человеку жизнь и довести до самоубийства
 * Ни высокие бюджеты, ни бюрократия, ни размер организации не гарантируют от багов.
 * Количество sloppy-софта, полного багов, растёт как снежный ком.
@@ -511,18 +518,20 @@ include::gnuplot/bugs-pareto.gp[]
 // Attribution: Softpedia / Bogdan Popa (article, 2018-04-05); screenshot credited to Softpedia.
 // Copyright: SoftNews NET SRL / Microsoft UI. No open license stated; included for discussion of this exact screenshot.
 // Downloaded unchanged. No claim of CC or public-domain licensing.
+// Windows XP, Vista, 7, 8: https://www.askvg.com/microsoft-windows-calculator-bug/ (2012)
 image::calculator-bug.jpg[Скриншот исторической ошибки Windows Calculator,width=850]
 
 * Исторический пример: stem:[\sqrt{4} − 2] давало очень маленькое ненулевое число.
-* Баг существовал 10 лет, был исправлен в Windows 10 в апреле 2018 года (см.{nbsp}https://news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml[news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml]).
+* Баг существовал больше десяти лет (воспроизводился ещё в Windows XP), был исправлен в Windows 10 в апреле 2018 года (см.{nbsp}https://news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml[news.softpedia.com/news/microsoft-fixes-decade-old-windows-calculator-square-root-bug-520559.shtml]).
 
 == Откуда берётся маленький остаток?
 
 // Primary source: Raymond Chen, The Windows Calculator no longer generates tiny errors...
 // https://devblogs.microsoft.com/oldnewthing/20180704-00/?p=99165/
 // Background: https://devblogs.microsoft.com/oldnewthing/20160628-00/?p=93765
-* Итеративное численное вычисление квадратного корня может дать stem:[2 + \varepsilon], где stem:[\varepsilon]{nbsp}-- ничтожно малый и практически пренебрежимый артефакт вычислений.
-* Вычитание точного `2` оставляет stem:[\varepsilon].
+// Sign: sqrt(4) = 1.99999999999999999989317180305609, https://learn.microsoft.com/en-us/windows-insider/archive/new-in-rs5
+* Итеративное численное вычисление квадратного корня может дать stem:[2 - \varepsilon], где stem:[\varepsilon]{nbsp}-- ничтожно малый и практически пренебрежимый артефакт вычислений.
+* Вычитание точного `2` оставляет stem:[-\varepsilon].
 * Вычитание близких приближённых величин может уничтожить значащие цифры и выявить накопленную погрешность: *catastrophic cancellation*.
 
 // В этом историческом случае использовалась библиотека арифметики повышенной точности.
