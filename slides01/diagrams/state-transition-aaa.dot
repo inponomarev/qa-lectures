@@ -1,0 +1,71 @@
+digraph G {
+  graph [dpi=150];
+  rankdir=LR;
+  nodesep=0.5;
+  ranksep=0.8;
+  fontsize=18;
+
+  node [fontsize=18];
+  edge [arrowsize=0.9];
+
+  subgraph cluster_arrange {
+    label="Arrange";
+    style="filled,rounded";
+    color="#BBE1F6";
+    margin=16;
+
+    input [shape=plaintext, label=<<I>I</I>>];
+
+    subgraph cluster_env {
+      label=<<I>E</I>>;
+      labeljust=l;
+      style="dashed,rounded";
+      color=black;
+      margin=20;
+
+      before [
+        shape=rectangle,
+        style=rounded,
+        width=1.2,
+        height=0.6,
+        label=<<I>S</I><SUB>n</SUB>>
+      ];
+    }
+  }
+
+  subgraph cluster_act {
+    label="Act";
+    style="filled,rounded";
+    color="#F7DFA8";
+    margin=30;
+
+    action [
+      shape=point,
+      width=0.18,
+      xlabel=<<I>F</I>>
+    ];
+  }
+
+  subgraph cluster_assert {
+    label="Assert";
+    style="filled,rounded";
+    color="#B3E0D2";
+    margin=16;
+
+    after [
+      shape=rectangle,
+      style=rounded,
+      width=1.2,
+      height=0.6,
+      label=<<I>S</I><SUB>n+1</SUB>>
+    ];
+
+    output [shape=plaintext, label=<<I>O</I>>];
+  }
+
+  before -> action [style=dashed, weight=10];
+  action -> after  [style=dashed, weight=10];
+
+  input -> action;
+  action -> output;
+}

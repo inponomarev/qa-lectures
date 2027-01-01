@@ -1,0 +1,38 @@
+IMAGE CREDITS AND LICENSE NOTES
+
+water-filtration.jpg — Proaudio55, CC BY-SA 3.0. Resized.
+https://commons.wikimedia.org/wiki/File:Milli-Q_Water_filtration_station.JPG
+https://creativecommons.org/licenses/by-sa/3.0/
+
+qa101-2.png — Referenced from Martin Fowler's Test Pyramid article; original picture creator/license not specified.
+https://martinfowler.com/bliki/TestPyramid.html
+
+qa101-3.jpg, qa101-19.jpg, qa101-20.jpg — Alister Scott / WatirMelon, as credited in the graphics. Unchanged. No open license asserted.
+https://alisterscott.github.io/TestingPyramids.html
+
+qa101-21.jpg — Noah Sussman. Optional offline illustration. No open license asserted.
+https://x.com/noahsussman/status/836612175707930625
+
+hw-rack.jpg — Jon Parise, CC BY-SA 2.0. Cropped and resized.
+https://commons.wikimedia.org/wiki/File:RIT_CSH_-_Server_Rack_(183855952).jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+
+hw-board.jpg — © Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons). Resized.
+https://commons.wikimedia.org/wiki/File:Auerswald_COMander_Basic_-_Mainboard-2359.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+hw-chip.jpg — Mister rf, CC BY-SA 4.0. Resized.
+https://commons.wikimedia.org/wiki/File:Marvell_88E6083-LGR1.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+hw-transistor.jpg — Leapfrog at Dutch Wikipedia, public domain. Resized.
+https://commons.wikimedia.org/wiki/File:SOT23.jpg
+
+selenide_logo.png — logo of the Selenide project. Unchanged. No open license asserted.
+https://selenide.org
+
+smoketest.png — excerpt from 73 Magazine, May 1977. Highlight added. No open license asserted.
+https://www.worldradiohistory.com/Archive-DX/73-magazine/73-magazine-1977/73-magazine-05-may-1977.pdf#page=30
+
+fontdialog.png — screenshot of the Microsoft Word Font dialog by BetterSolutions.com, as credited in the image. Unchanged. No open license asserted.
+https://bettersolutions.com

@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg height='141pt' preserveAspectRatio='xMidYMid meet' viewBox='0.00 0.00 526.00 141.00' width='526pt' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns='http://www.w3.org/2000/svg'>
+<g class='graph' id='graph0' transform='scale(1 1) rotate(0) translate(4 137.05)'>
+<title>G</title>
+
+<g class='node' id='node1'>
+<title>sut</title>
+<path d='M284.75,-92.05C284.75,-92.05 233,-92.05 233,-92.05 227,-92.05 221,-86.05 221,-80.05 221,-80.05 221,-52 221,-52 221,-46 227,-40 233,-40 233,-40 284.75,-40 284.75,-40 290.75,-40 296.75,-46 296.75,-52 296.75,-52 296.75,-80.05 296.75,-80.05 296.75,-86.05 290.75,-92.05 284.75,-92.05' fill='#bbe1f6' stroke='#0072b2' stroke-width='3'/>
+<text font-family='Arial' font-size='20.00' xml:space='preserve' text-anchor='middle' x='258.88' y='-58.65'>SUT</text>
+</g>
+
+<g class='node' id='node3'>
+<title>d2</title>
+<path d='M505.75,-133.05C505.75,-133.05 373.75,-133.05 373.75,-133.05 367.75,-133.05 361.75,-127.05 361.75,-121.05 361.75,-121.05 361.75,-93 361.75,-93 361.75,-87 367.75,-81 373.75,-81 373.75,-81 505.75,-81 505.75,-81 511.75,-81 517.75,-87 517.75,-93 517.75,-93 517.75,-121.05 517.75,-121.05 517.75,-127.05 511.75,-133.05 505.75,-133.05' fill='#f2f2f2' stroke='#666666'/>
+<text font-family='Arial' font-size='20.00' xml:space='preserve' text-anchor='middle' x='439.75' y='-99.65'>Зависимость</text>
+</g>
+
+<g class='edge' id='edge2'>
+<title>sut&#45;&gt;d2</title>
+<path d='M298.25,-74.82C313.41,-78.29 331.51,-82.44 349.59,-86.59' fill='none' stroke='#666666' stroke-width='1.5'/>
+<polygon fill='#666666' points='348.7,-89.98 359.23,-88.8 350.26,-83.15 348.7,-89.98' stroke='#666666' stroke-width='1.5'/>
+</g>
+
+<g class='node' id='node4'>
+<title>d3</title>
+<path d='M505.75,-52.05C505.75,-52.05 373.75,-52.05 373.75,-52.05 367.75,-52.05 361.75,-46.05 361.75,-40.05 361.75,-40.05 361.75,-12 361.75,-12 361.75,-6 367.75,0 373.75,0 373.75,0 505.75,0 505.75,0 511.75,0 517.75,-6 517.75,-12 517.75,-12 517.75,-40.05 517.75,-40.05 517.75,-46.05 511.75,-52.05 505.75,-52.05' fill='#f2f2f2' stroke='#666666'/>
+<text font-family='Arial' font-size='20.00' xml:space='preserve' text-anchor='middle' x='439.75' y='-18.65'>Зависимость</text>
+</g>
+
+<g class='edge' id='edge3'>
+<title>sut&#45;&gt;d3</title>
+<path d='M298.25,-57.44C313.41,-54.05 331.51,-50.01 349.59,-45.96' fill='none' stroke='#666666' stroke-width='1.5'/>
+<polygon fill='#666666' points='350.23,-49.41 359.23,-43.81 348.7,-42.57 350.23,-49.41' stroke='#666666' stroke-width='1.5'/>
+</g>
+
+<g class='node' id='node2'>
+<title>d1</title>
+<path d='M144,-92.05C144,-92.05 12,-92.05 12,-92.05 6,-92.05 0,-86.05 0,-80.05 0,-80.05 0,-52 0,-52 0,-46 6,-40 12,-40 12,-40 144,-40 144,-40 150,-40 156,-46 156,-52 156,-52 156,-80.05 156,-80.05 156,-86.05 150,-92.05 144,-92.05' fill='#f2f2f2' stroke='#666666'/>
+<text font-family='Arial' font-size='20.00' xml:space='preserve' text-anchor='middle' x='78' y='-58.65'>Зависимость</text>
+</g>
+
+<g class='edge' id='edge1'>
+<title>d1&#45;&gt;sut</title>
+<path d='M168.55,-66.03C186.58,-66.03 204.6,-66.03 219.69,-66.03' fill='none' stroke='#666666' stroke-width='1.5'/>
+<polygon fill='#666666' points='168.69,-62.53 158.69,-66.03 168.69,-69.53 168.69,-62.53' stroke='#666666' stroke-width='1.5'/>
+</g>
+</g>
+</svg>

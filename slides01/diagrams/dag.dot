@@ -1,0 +1,23 @@
+digraph G {
+  rankdir=LR;
+  bgcolor=transparent;
+  nodesep=0.6;
+  ranksep=0.9;
+
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=20,
+        margin="0.25,0.2", color="#666666", fillcolor="#F2F2F2"];
+  edge [color="#666666", penwidth=1.5];
+
+  c1 [label="Component 1"];
+  c2 [label="Component 2"];
+  c3 [label="Component 3"];
+  c4 [label="Component 4"];
+  c5 [label="Component 5"];
+
+  c2 -> c1;
+  c2 -> c4;
+  c2 -> c5;
+  c5 -> c4;
+  c1 -> c3;
+  c4 -> c3;
+}

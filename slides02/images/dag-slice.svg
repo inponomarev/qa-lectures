@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg height='238pt' preserveAspectRatio='xMidYMid meet' viewBox='0.00 0.00 827.00 238.00' width='827pt' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns='http://www.w3.org/2000/svg'>
+<g class='graph' id='graph0' transform='scale(1 1) rotate(0) translate(4 234.05)'>
+<title>G</title>
+
+<g class='node' id='node1'>
+<title>c1</title>
+<path d='M586,-230.05C586,-230.05 454,-230.05 454,-230.05 448,-230.05 442,-224.05 442,-218.05 442,-218.05 442,-190 442,-190 442,-184 448,-178 454,-178 454,-178 586,-178 586,-178 592,-178 598,-184 598,-190 598,-190 598,-218.05 598,-218.05 598,-224.05 592,-230.05 586,-230.05' fill='#f2f2f2' stroke='#666666'/>
+<text font-family='Arial' font-size='20.00' xml:space='preserve' text-anchor='middle' x='520' y='-196.65'>Component 1</text>
+</g>
+
+<g class='node' id='node3'>
+<title>c3</title>
+<path d='M807,-182.05C807,-182.05 675,-182.05 675,-182.05 669,-182.05 663,-176.05 663,-170.05 663,-170.05 663,-142 663,-142 663,-136 669,-130 675,-130 675,-130 807,-130 807,-130 813,-130 819,-136 819,-142 819,-142 819,-170.05 819,-170.05 819,-176.05 813,-182.05 807,-182.05' fill='#f2f2f2' stroke='#666666'/>
+<text font-family='Arial' font-size='20.00' xml:space='preserve' text-anchor='middle' x='741' y='-148.65'>Component 3</text>
+</g>
+
+<g class='edge' id='edge5'>
+<title>c1&#45;&gt;c3</title>
+<path d='M598.21,-187.1C615.22,-183.37 633.37,-179.4 650.81,-175.57' fill='none' stroke='#666666' stroke-width='1.5'/>
+<polygon fill='#666666' points='651.51,-179 660.53,-173.44 650.01,-172.17 651.51,-179' stroke='#666666' stroke-width='1.5'/>
+</g>
+
+<g class='node' id='node2'>
+<title>c2</title>
+<path d='M144,-143.05C144,-143.05 12,-143.05 12,-143.05 6,-143.05 0,-137.05 0,-131.05 0,-131.05 0,-103 0,-103 0,-97 6,-91 12,-91 12,-91 144,-91 144,-91 150,-91 156,-97 156,-103 156,-103 156,-131.05 156,-131.05 156,-137.05 150,-143.05 144,-143.05' fill='#f2f2f2' stroke='#666666'/>
+<text font-family='Arial' font-size='20.00' xml:space='preserve' text-anchor='middle' x='78' y='-109.65'>Component 2</text>
+</g>
+
+<g class='edge' id='edge1'>
+<title>c2&#45;&gt;c1</title>
+<path d='M156.4,-132.33C232.9,-147.46 349.83,-170.57 430.1,-186.45' fill='none' stroke='#666666' stroke-width='1.5'/>
+<polygon fill='#666666' points='428.95,-189.79 439.44,-188.29 430.31,-182.92 428.95,-189.79' stroke='#666666' stroke-width='1.5'/>
+</g>
+
+<g class='node' id='node4'>
+<title>c4</title>
+<path d='M586,-135.05C586,-135.05 454,-135.05 454,-135.05 448,-135.05 442,-129.05 442,-123.05 442,-123.05 442,-95 442,-95 442,-89 448,-83 454,-83 454,-83 586,-83 586,-83 592,-83 598,-89 598,-95 598,-95 598,-123.05 598,-123.05 598,-129.05 592,-135.05 586,-135.05' fill='#bbe1f6' stroke='#0072b2' stroke-width='3'/>
+<text font-family='Arial' font-size='20.00' xml:space='preserve' text-anchor='middle' x='520' y='-101.65'>Component 4</text>
+</g>
+
+<g class='edge' id='edge2'>
+<title>c2&#45;&gt;c4</title>
+<path d='M156.4,-115.62C232.39,-114.24 348.27,-112.13 428.49,-110.67' fill='none' stroke='#666666' stroke-width='1.5'/>
+<polygon fill='#666666' points='428.35,-114.17 438.28,-110.49 428.22,-107.18 428.35,-114.17' stroke='#666666' stroke-width='1.5'/>
+</g>
+
+<g class='node' id='node5'>
+<title>c5</title>
+<path d='M365,-52.05C365,-52.05 233,-52.05 233,-52.05 227,-52.05 221,-46.05 221,-40.05 221,-40.05 221,-12 221,-12 221,-6 227,0 233,0 233,0 365,0 365,0 371,0 377,-6 377,-12 377,-12 377,-40.05 377,-40.05 377,-46.05 371,-52.05 365,-52.05' fill='#bbe1f6' stroke='#0072b2' stroke-width='3'/>
+<text font-family='Arial' font-size='20.00' xml:space='preserve' text-anchor='middle' x='299' y='-18.65'>Component 5</text>
+</g>
+
+<g class='edge' id='edge3'>
+<title>c2&#45;&gt;c5</title>
+<path d='M142.64,-90.58C167.06,-80.43 195.2,-68.74 220.76,-58.12' fill='none' stroke='#666666' stroke-width='1.5'/>
+<polygon fill='#666666' points='221.93,-61.42 229.82,-54.35 219.24,-54.96 221.93,-61.42' stroke='#666666' stroke-width='1.5'/>
+</g>
+
+<g class='edge' id='edge6'>
+<title>c4&#45;&gt;c3</title>
+<path d='M599.45,-125.86C616.2,-129.46 634.01,-133.28 651.12,-136.95' fill='none' stroke='#666666' stroke-width='1.5'/>
+<polygon fill='#666666' points='650.11,-140.31 660.62,-138.99 651.57,-133.47 650.11,-140.31' stroke='#666666' stroke-width='1.5'/>
+</g>
+
+<g class='edge' id='edge4'>
+<title>c5&#45;&gt;c4</title>
+<path d='M372.62,-53.55C392.69,-61.15 414.62,-69.47 435.26,-77.29' fill='none' stroke='#666666' stroke-width='1.5'/>
+<polygon fill='#666666' points='433.86,-80.5 444.45,-80.77 436.34,-73.96 433.86,-80.5' stroke='#666666' stroke-width='1.5'/>
+</g>
+</g>
+</svg>
