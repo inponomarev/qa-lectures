@@ -246,6 +246,10 @@ t = T \ln\frac{1}{1-q^{1/N}} \approx T \ln\frac{N}{1-q}
 // WebdriverIO, waitforTimeout: https://webdriver.io/docs/timeouts
 // Другие значения: Capybara 2 с; TestCafe 10 с на поиск элемента и 3 с на проверку.
 // Опрос JupiterResearch по заказу Akamai, 1058 покупателей, подробнее: https://www.govtech.com/archive/Research-Identifies-Four-Second-Threshold-of.html
+// Заметка, где среднему покупателю приписаны 4 секунды, без доли: https://digitaltrends.com/home/web-shoppers-only-wait-four-seconds
+// Доля известна по дословной цитате отчёта в статье по ссылке на слайде, оригинал отчёта не найден:
+// "Overall, 28 percent of online shoppers will not wait longer than four seconds for a Web site page to load before leaving. [...]
+// A full one-third of online shoppers with a broadband connection are unwilling to wait more than four seconds".
 [cols="50,50",width=70%]
 |===
 |*Инструмент* |*Таймаут по умолчанию*
@@ -253,9 +257,9 @@ t = T \ln\frac{1}{1-q^{1/N}} \approx T \ln\frac{N}{1-q}
 |Playwright, WebdriverIO |5 с
 |===
 
-* Опрос JupiterResearch (2006): интернет-покупатель ждёт загрузки страницы 4 секунды, потом готов уйти +
-https://digitaltrends.com/home/web-shoppers-only-wait-four-seconds[digitaltrends.com/home/web-shoppers-only-wait-four-seconds]
-* Это психология, а не инженерный расчёт: ответа нет 4 секунды -- человек решает, что система «не работает нормально».
+* Опрос JupiterResearch (2006): 28% интернет-покупателей не станут ждать загрузки страницы дольше 4 секунд, с широкополосным доступом -- треть +
+http://mincingthoughts.blogspot.com/2014/07/web-performance-standards-finding-value.html[mincingthoughts.blogspot.com/2014/07/web-performance-standards-finding-value.html]
+* Это психология, а не инженерный расчёт: ответа нет 4 секунды -- часть людей решает, что система «не работает нормально».
 * По нашим выкладкам получается, что для надёжности тестов среднее время обработки должно быть в *10 раз меньше таймаута*.
 
 == Awaitility: частичное решение проблемы с асинхронным тестом
@@ -263,7 +267,7 @@ https://digitaltrends.com/home/web-shoppers-only-wait-four-seconds[digitaltrends
 [source,java]
 -----
 Awaitility.await().atMost(10, SECONDS).until(() ->
-                  { // returns true
+                  { return isReady(); // returns true
                   });
 -----
 
@@ -288,7 +292,7 @@ conditionEvaluator --> Awaitility: false
 [source,java]
 -----
 Awaitility.await().atMost(10, SECONDS).until(() ->
-                  { // returns true
+                  { return isReady(); // returns true
                   });
 -----
 
@@ -315,7 +319,7 @@ conditionEvaluator --> Awaitility: false
 [source,java]
 -----
 Awaitility.await().atMost(10, SECONDS).until(() ->
-                  { // returns true
+                  { return isReady(); // returns true
                   });
 -----
 
@@ -346,7 +350,7 @@ deactivate Awaitility
 [source,java]
 -----
 Awaitility.await().atMost(10, SECONDS).until(()->
-                  { // returns false for more than 10 seconds
+                  { return isReady(); // false for over 10 seconds
                   });
 -----
 
@@ -374,13 +378,15 @@ deactivate Awaitility
 
 == Режимы проверок Awaitility
 
+// Интервалы опроса: https://www.awaitility.org/docs/usage/polling/
+
 * `atLeast` (не должно произойти раньше)
 * `atMost` (не должно произойти позже)
 * `during` (должно происходить на протяжении интервала)
-* период опроса:
-** постоянный (1, 2, 3, 4...)
-** Фибоначчи (1, 2, 3, 5...)
-** экспоненциальный (1, 2, 4, 8...)
+* интервалы между опросами:
+** постоянные (1, 1, 1, 1...)
+** Фибоначчи (1, 1, 2, 3...)
+** экспоненциальные (1, 2, 4, 8...)
 * *Awaitility ускоряет асинхронные тесты, но не преодолевает фундаментальную проблему асинхронных тестов*
 
 == Неявное ожидание в Selenide и Playwright
@@ -536,11 +542,13 @@ include::diagrams/dag-slice.dot[]
 
 == Отсюда пирамида: чем выше уровень, тем меньше тестов!
 
-Пирамида Мартина Фаулера
+Пирамида Майка Кона, рисунок из статьи Мартина Фаулера
 
 // Reference: https://martinfowler.com/bliki/TestPyramid.html
+// Автор пирамиды -- Mike Cohn, Succeeding with Agile, 2009. Фаулер, раздел Etymology:
+// "Most people know about the the Test Pyramid due to Mike Cohn, when he described it in his 2009 book Succeeding with Agile".
 // Image creator/license not specified.
-image::qa101-2.png[Пирамида Мартина Фаулера,width=900]
+image::qa101-2.png[Пирамида Майка Кона из статьи Мартина Фаулера,width=900]
 
 https://martinfowler.com/bliki/TestPyramid.html[martinfowler.com/bliki/TestPyramid.html]
 
@@ -957,6 +965,10 @@ stem:[M] тестов покрывают не больше stem:[M \cdot \binom{
 
 == Пример: сто факторов по три значения
 
+// Случайный набор из 97 тестов: в среднем не покрыто 44550 * (8/9)^97 = 0,49 пары,
+// все пары покрыты в 715 из 1122 прогонов моделирования (64%).
+// Модель: значение каждого фактора в каждом тесте выбирается независимо и с равными вероятностями.
+
 Покрываем все пары: stem:[N = 100,\ D = 3,\ t = 2]
 
 [cols="<.^32,<.^68",width=95%]
@@ -967,14 +979,20 @@ stem:[M] тестов покрывают не больше stem:[M \cdot \binom{
 |Пар значений
 |stem:[K = \binom{100}{2} \cdot 3^2 = 4950 \cdot 9 \approx 45\,000]
 
-|Хватит для всех пар
-|stem:[3^2 \ln K \approx 9 \cdot 10{,}7 \approx 96{,}3], то есть *97 тестов*
+|Набор для всех пар существует
+|stem:[3^2 \ln K \approx 9 \cdot 10{,}7 \approx 96{,}3], то есть хватит *97 тестов*
+
+|Случайные 97 тестов
+|покроют все пары примерно в 6 случаях из 10
 |===
 
 == Как построить такой набор?
 
-// NP-трудность: NIST SP 800-142, раздел о случайных тестах ("it has been shown to be an NP-hard problem").
-* Найти _минимальный_ набор -- NP-трудная задача
+// NP-трудность: Kampel, диссертация, TU Wien, 2024, теорема 2.2.48 и таблица 2.1 (строка CAFE, запрещённые сочетания):
+// https://repositum.tuwien.at/bitstream/20.500.12708/214325/1/Kampel%20Ludwig%20-%202024%20-%20Combinatorial%20design%20theory%20and%20applications%20for%20software...pdf
+// Без ограничений: "we do not know about its actual computational complexity" (там же, раздел 1.4).
+// NIST SP 800-142, раздел 7.3, называет NP-трудной задачу вообще, но доказательства не приводит.
+* Быстрый алгоритм для _минимального_ набора неизвестен: с ограничениями на сочетания задача NP-трудна
 * Инструменты строят набор жадно: он не минимальный, но близок к нему
 * Ограничения на сочетания факторов задаются в модели
 
@@ -1002,12 +1020,15 @@ https://doi.org/10.6028/NIST.SP.800-142[doi.org/10.6028/NIST.SP.800-142]
 
 // Клон Fig. 1: Kuhn, Kacker, Lei. Estimating t-way Fault Profile Evolution During Testing, COMPSAC 2016.
 // Страница публикации: https://csrc.nist.gov/pubs/conference/2016/09/07/estimating-tway-fault-profile-evolution-during-tes/final
+// График построен по уже известным отказам: "The fault distributions were derived from failure reports for fielded software products",
+// одно распределение из семи (СУБД) -- по начальному тестированию.
+// Долю отказов, найденных t-wise набором, авторы не измеряли. При t = 3 среднее 91,43%, разброс от 75% до 99% (Table I).
 [gnuplot,t-way-failures,format=svg,width=1100,height=600]
 ----
 include::gnuplot/t-way-failures.gp[]
 ----
 
-3-wise покрытие выявляет 9 отказов из 10. Больше шести факторов не понадобилось ни разу +
+В изученных системах в среднем 9 отказов из 10 вызывало сочетание не более трёх факторов. Больше шести не понадобилось ни разу +
 https://doi.org/10.1109/COMPSAC.2016.110[doi.org/10.1109/COMPSAC.2016.110]
 
 == На практике: измеряем покрытие, а не строим набор
